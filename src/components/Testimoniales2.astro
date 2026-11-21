@@ -1,6 +1,10 @@
 ---
 import '../styles/testimoniales.css'
-const testimonials = [
+import { getLang } from '../i18n';
+import { enTestimonials } from '../data/en/home';
+
+const en = getLang(Astro.url) === 'en';
+const testimonialsEs = [
   {
     id: 'bajabox',
     name: 'BajaBox',
@@ -52,6 +56,24 @@ const testimonials = [
     accent: '#ec4899', // pink
   },
 ];
+
+const testimonials = en
+  ? testimonialsEs.map((x) => ({ ...x, ...enTestimonials[x.id] }))
+  : testimonialsEs;
+
+const t = en
+  ? {
+      label: 'Testimonials', title: 'What our clients in Tijuana say',
+      subtitle: 'More than 30 businesses trust VikingDev with their websites, Ads campaigns and automation. (Reviews translated from Spanish.)',
+      carousel: 'Client testimonials', of: 'of', stars: 'out of 5 stars', avatar: 'Avatar of',
+      controls: 'Carousel controls', select: 'Select testimonial', prev: 'Previous testimonial', next: 'Next testimonial',
+    }
+  : {
+      label: 'Testimonios', title: 'Lo que dicen nuestros clientes en Tijuana',
+      subtitle: 'Más de 30 negocios confían en VikingDev\n    para sus páginas web, campañas de Ads y automatización.',
+      carousel: 'Testimonios de clientes', of: 'de', stars: 'de 5 estrellas', avatar: 'Avatar de',
+      controls: 'Controles del carrusel', select: 'Seleccionar testimonio', prev: 'Testimonio anterior', next: 'Siguiente testimonio',
+    };
 ---
 
 <section class="testi section" id="testimonios" aria-labelledby="testi-title">
@@ -65,53 +87,52 @@ const testimonials = [
 
     <!-- Header -->
   <header class="testi__header">
-  <span class="testi__label">Testimonios</span>
+  <span class="testi__label">{t.label}</span>
   <h2 class="testi__title" id="testi-title">
-    Lo que dicen nuestros clientes en Tijuana
+    {t.title}
   </h2>
   <p class="testi__subtitle">
-    Más de 30 negocios confían en VikingDev
-    para sus páginas web, campañas de Ads y automatización.
+    {t.subtitle}
   </p>
 </header>
 
     <!-- Carrusel -->
-    <div class="testi__carousel" aria-label="Testimonios de clientes">
+    <div class="testi__carousel" aria-label={t.carousel}>
 
       <!-- Track -->
       <div class="testi__viewport">
         <ul class="testi__track" role="list" id="testi-track">
-          {testimonials.map((t, i) => (
+          {testimonials.map((x, i) => (
             <li
               class={`testi__slide${i === 0 ? ' is-active' : ''}`}
               data-index={i}
-              data-accent={t.accent}
+              data-accent={x.accent}
               role="group"
               aria-roledescription="slide"
-              aria-label={`${i + 1} de ${testimonials.length}: ${t.company}`}
+              aria-label={`${i + 1} ${t.of} ${testimonials.length}: ${x.company}`}
             >
               <div class="testi__card">
                 <!-- Quote mark decorativo -->
                 <div class="testi__quote-mark" aria-hidden="true">"</div>
 
                 <!-- Rating -->
-                <div class="testi__stars" aria-label={`${t.rating} de 5 estrellas`}>
-                  {Array.from({ length: t.rating }).map(() => (
+                <div class="testi__stars" aria-label={`${x.rating} ${t.stars}`}>
+                  {Array.from({ length: x.rating }).map(() => (
                     <span class="testi__star" aria-hidden="true">★</span>
                   ))}
                 </div>
 
                 <!-- Cita -->
                 <blockquote class="testi__blockquote">
-                  <p class="testi__quote">"{t.quote}"</p>
+                  <p class="testi__quote">"{x.quote}"</p>
                 </blockquote>
 
                 <!-- Autor -->
                 <div class="testi__author">
                   <div class="testi__avatar-wrap">
                     <img
-                      src={t.avatar}
-                      alt={`Avatar de ${t.name} — ${t.company}`}
+                      src={x.avatar}
+                      alt={`${t.avatar} ${x.name} — ${x.company}`}
                       class="testi__avatar"
                       width="56"
                       height="56"
@@ -121,20 +142,20 @@ const testimonials = [
                     <!-- Accent ring -->
                     <span
                       class="testi__avatar-ring"
-                      style={`--accent: ${t.accent}`}
+                      style={`--accent: ${x.accent}`}
                       aria-hidden="true"
                     ></span>
                   </div>
                   <div class="testi__author-info">
-                    <p class="testi__author-name">{t.name}</p>
-                    <p class="testi__author-role">{t.role} · {t.company}</p>
+                    <p class="testi__author-name">{x.name}</p>
+                    <p class="testi__author-role">{x.role} · {x.company}</p>
                   </div>
                 </div>
 
                 <!-- Accent line inferior -->
                 <div
                   class="testi__accent-line"
-                  style={`background: ${t.accent}`}
+                  style={`background: ${x.accent}`}
                   aria-hidden="true"
                 ></div>
               </div>
@@ -144,11 +165,11 @@ const testimonials = [
       </div>
 
       <!-- Flechas -->
-      <div class="testi__controls" aria-label="Controles del carrusel">
+      <div class="testi__controls" aria-label={t.controls}>
         <button
           id="testi-prev"
           class="testi__arrow testi__arrow--prev"
-          aria-label="Testimonio anterior"
+          aria-label={t.prev}
           type="button"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -157,12 +178,12 @@ const testimonials = [
         </button>
 
         <!-- Dots -->
-        <div class="testi__dots" id="testi-dots" role="tablist" aria-label="Seleccionar testimonio"></div>
+        <div class="testi__dots" id="testi-dots" role="tablist" aria-label={t.select}></div>
 
         <button
           id="testi-next"
           class="testi__arrow testi__arrow--next"
-          aria-label="Siguiente testimonio"
+          aria-label={t.next}
           type="button"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

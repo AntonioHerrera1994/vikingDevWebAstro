@@ -1,6 +1,13 @@
 ---
 import '../../styles/web/pw-hero.css';
-import { pwHero } from '../../data/paginas-web';
+import * as pwEs from '../../data/paginas-web';
+import * as pwEn from '../../data/en/paginas-web';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { pwHero } = en ? pwEn : pwEs;
+const t = en
+  ? { crumbs: 'Breadcrumb', home: 'Home', page: 'Websites', facts: 'Key facts', cta1: 'Get a free website quote', cta2: 'View projects', url: 'yourbusiness.com', load: 'load time', seo: 'included', msg: 'New message', homeHref: '/en/' }
+  : { crumbs: 'Migas de pan', home: 'Inicio', page: 'Páginas web', facts: 'Datos clave', cta1: 'Cotiza tu página web gratis', cta2: 'Ver proyectos', url: 'tunegocio.com', load: 'carga', seo: 'incluido', msg: 'Nuevo mensaje', homeHref: '/' };
 ---
 
 <section class="pw-hero hero-gradient" aria-labelledby="pw-hero-title">
@@ -8,10 +15,10 @@ import { pwHero } from '../../data/paginas-web';
 
     <!-- ── Copy ─────────────────────────────────────────── -->
     <div class="pw-hero__copy">
-      <nav class="pw-hero__crumbs" aria-label="Migas de pan">
-        <a href="/">Inicio</a>
+      <nav class="pw-hero__crumbs" aria-label={t.crumbs}>
+        <a href={t.homeHref}>{t.home}</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">Páginas web</span>
+        <span aria-current="page">{t.page}</span>
       </nav>
 
       <h1 class="pw-hero__h1" id="pw-hero-title">
@@ -20,13 +27,13 @@ import { pwHero } from '../../data/paginas-web';
 
       <p class="pw-hero__intro">{pwHero.intro}</p>
 
-      <ul class="pw-hero__chips" aria-label="Datos clave">
+      <ul class="pw-hero__chips" aria-label={t.facts}>
         {pwHero.chips.map((chip) => <li class="pw-hero__chip">{chip}</li>)}
       </ul>
 
       <div class="pw-hero__actions">
-        <a href="#cotizador" class="btn btn--primary">Cotiza tu página web gratis</a>
-        <a href="#portafolio" class="btn btn--outline">Ver proyectos</a>
+        <a href="#cotizador" class="btn btn--primary">{t.cta1}</a>
+        <a href="#portafolio" class="btn btn--outline">{t.cta2}</a>
       </div>
 
       <p class="pw-hero__proof">
@@ -42,7 +49,7 @@ import { pwHero } from '../../data/paginas-web';
       <div class="pw-hero__browser glass-panel">
         <div class="pw-hero__bar">
           <span></span><span></span><span></span>
-          <div class="pw-hero__url">tunegocio.com</div>
+          <div class="pw-hero__url">{t.url}</div>
         </div>
         <div class="pw-hero__page">
           <div class="pw-hero__block pw-hero__block--nav"></div>
@@ -58,14 +65,14 @@ import { pwHero } from '../../data/paginas-web';
       </div>
 
       <div class="pw-hero__float pw-hero__float--speed glass-panel">
-        <strong>&lt; 2 s</strong><span>carga</span>
+        <strong>&lt; 2 s</strong><span>{t.load}</span>
       </div>
       <div class="pw-hero__float pw-hero__float--seo glass-panel">
-        <strong>SEO</strong><span>incluido</span>
+        <strong>SEO</strong><span>{t.seo}</span>
       </div>
       <div class="pw-hero__float pw-hero__float--wa glass-panel">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
-        <span>Nuevo mensaje</span>
+        <span>{t.msg}</span>
       </div>
     </div>
 

@@ -1,6 +1,10 @@
 ---
 import '../../styles/web/hl-precio.css';
-import { hlPrecio as d } from '../../data/crm-gohighlevel';
+import * as hlEs from '../../data/crm-gohighlevel';
+import * as hlEn from '../../data/en/crm-gohighlevel';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { hlPrecio: d } = en ? hlEn : hlEs;
 
 const check = '<polyline points="20 6 9 17 4 12"/>';
 ---
@@ -18,7 +22,7 @@ const check = '<polyline points="20 6 9 17 4 12"/>';
 
       <!-- Tarjeta de precio -->
       <div class="hl-price__card" data-reveal>
-        <span class="hl-price__tag">Automatización · Todo incluido</span>
+        <span class="hl-price__tag">{en ? 'Automation · All-inclusive' : 'Automatización · Todo incluido'}</span>
         <div class="hl-price__row">
           <span class="hl-price__amount">{d.price}</span>
           <span class="hl-price__period">{d.period}</span>
@@ -40,7 +44,7 @@ const check = '<polyline points="20 6 9 17 4 12"/>';
       <!-- Comparativa -->
       <div class="hl-price__compare" data-reveal>
         <table class="hl-price__table">
-          <caption class="hl-price__caption">HighLevel por tu cuenta vs. administrado por VikingDev</caption>
+          <caption class="hl-price__caption">{en ? 'HighLevel on your own vs. managed by VikingDev' : 'HighLevel por tu cuenta vs. administrado por VikingDev'}</caption>
           <thead>
             <tr>
               {d.compare.head.map((h, i) => (

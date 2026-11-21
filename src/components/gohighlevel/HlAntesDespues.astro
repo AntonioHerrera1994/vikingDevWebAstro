@@ -1,6 +1,10 @@
 ---
 import '../../styles/web/hl-antes-despues.css';
-import { hlAntesDespues as d } from '../../data/crm-gohighlevel';
+import * as hlEs from '../../data/crm-gohighlevel';
+import * as hlEn from '../../data/en/crm-gohighlevel';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { hlAntesDespues: d } = en ? hlEn : hlEs;
 
 const x = '<path d="M18 6 6 18M6 6l12 12"/>';
 const check = '<polyline points="20 6 9 17 4 12"/>';
@@ -16,15 +20,15 @@ const check = '<polyline points="20 6 9 17 4 12"/>';
     </header>
 
     <!-- Interruptor (solo móvil; en escritorio se ven ambas columnas) -->
-    <div class="hl-ba__switch" role="group" aria-label="Comparar">
-      <button type="button" class="hl-ba__opt" data-ba-set="antes" aria-pressed="false">Sin CRM</button>
-      <button type="button" class="hl-ba__opt" data-ba-set="despues" aria-pressed="true">Con HighLevel</button>
+    <div class="hl-ba__switch" role="group" aria-label={en ? 'Compare' : 'Comparar'}>
+      <button type="button" class="hl-ba__opt" data-ba-set="antes" aria-pressed="false">{en ? 'Without a CRM' : 'Sin CRM'}</button>
+      <button type="button" class="hl-ba__opt" data-ba-set="despues" aria-pressed="true">{en ? 'With HighLevel' : 'Con HighLevel'}</button>
       <span class="hl-ba__thumb" aria-hidden="true"></span>
     </div>
 
     <div class="hl-ba__grid">
       <div class="hl-ba__panel hl-ba__panel--antes" data-ba-panel="antes" data-reveal>
-        <h3 class="hl-ba__title">Sin CRM</h3>
+        <h3 class="hl-ba__title">{en ? 'Without a CRM' : 'Sin CRM'}</h3>
         <ul class="hl-ba__list">
           {d.antes.map((item) => (
             <li>
@@ -42,7 +46,7 @@ const check = '<polyline points="20 6 9 17 4 12"/>';
       </span>
 
       <div class="hl-ba__panel hl-ba__panel--despues" data-ba-panel="despues" data-reveal>
-        <h3 class="hl-ba__title">Con HighLevel administrado por VikingDev</h3>
+        <h3 class="hl-ba__title">{en ? 'With HighLevel managed by VikingDev' : 'Con HighLevel administrado por VikingDev'}</h3>
         <ul class="hl-ba__list">
           {d.despues.map((item) => (
             <li>

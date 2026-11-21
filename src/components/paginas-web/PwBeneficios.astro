@@ -1,6 +1,11 @@
 ---
 import '../../styles/web/pw-beneficios.css';
-import { pwBeneficios, type PwIcon } from '../../data/paginas-web';
+import * as pwEs from '../../data/paginas-web';
+import * as pwEn from '../../data/en/paginas-web';
+import { type PwIcon } from '../../data/paginas-web';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { pwBeneficios } = en ? pwEn : pwEs;
 
 const icons: Record<PwIcon, string> = {
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
@@ -17,11 +22,12 @@ const icons: Record<PwIcon, string> = {
   <div class="container">
 
     <header class="pw-benefits__header" data-reveal>
-      <span class="section-label">Qué incluye</span>
-      <h2 class="section-title" id="pw-benefits-title">Todo lo que incluye tu página web</h2>
+      <span class="section-label">{en ? 'What’s included' : 'Qué incluye'}</span>
+      <h2 class="section-title" id="pw-benefits-title">{en ? 'Everything your website includes' : 'Todo lo que incluye tu página web'}</h2>
       <p class="section-subtitle">
-        Cada paquete trae lo necesario para que tu página atraiga visitas, genere
-        confianza y convierta, sin costos ocultos.
+        {en
+          ? 'Every package comes with what your site needs to attract visitors, build trust and convert, with no hidden costs.'
+          : 'Cada paquete trae lo necesario para que tu página atraiga visitas, genere confianza y convierta, sin costos ocultos.'}
       </p>
     </header>
 

@@ -1,7 +1,11 @@
 ---
 import '../styles/features.css';
+import { getLang } from '../i18n';
+import { enFeatures } from '../data/en/home';
+
+const en = getLang(Astro.url) === 'en';
  
-const services = [
+const servicesEs = [
   {
     id: 'web',
     image: '../assets/d-web.webp',
@@ -94,20 +98,33 @@ const services = [
   },
   
 ];
+
+// En inglés se sustituyen solo los textos; ids, imágenes y enlaces son los mismos
+const services = en ? servicesEs.map((s, i) => ({ ...s, ...enFeatures[i] })) : servicesEs;
+
+const t = en
+  ? {
+      label: 'Our Services', title: 'Digital marketing services in Tijuana',
+      subtitle: 'Websites, Google and Meta advertising, and GoHighLevel automation: everything your business needs to win more clients, under one roof in Tijuana.',
+      details: 'See details of', view: 'View details', close: 'Close', includes: 'What’s included?',
+    }
+  : {
+      label: 'Nuestros Servicios', title: 'Servicios de marketing digital en Tijuana',
+      subtitle: 'Páginas web, publicidad en Google y Meta, y automatización con\n        GoHighLevel: todo lo que tu negocio necesita para conseguir más\n        clientes, bajo un mismo techo en Tijuana.',
+      details: 'Ver detalles de', view: 'Ver detalle', close: 'Cerrar', includes: '¿Qué incluye?',
+    };
 ---
  
 <section class="services section" id="servicios" aria-labelledby="services-title">
   <div class="container">
 
     <header class="services__header">
-      <span class="section-label">Nuestros Servicios</span>
+      <span class="section-label">{t.label}</span>
       <h2 class="section-title" id="services-title">
-        Servicios de marketing digital en Tijuana
+        {t.title}
       </h2>
       <p class="section-subtitle services__subtitle">
-        Páginas web, publicidad en Google y Meta, y automatización con
-        GoHighLevel: todo lo que tu negocio necesita para conseguir más
-        clientes, bajo un mismo techo en Tijuana.
+        {t.subtitle}
       </p>
     </header>
  
@@ -130,7 +147,7 @@ const services = [
           role="button"
           tabindex="0"
           aria-haspopup="dialog"
-          aria-label={`Ver detalles de ${svc.title}`}
+          aria-label={`${t.details} ${svc.title}`}
         >
           <div class="services__img-wrap">
             <img
@@ -149,7 +166,7 @@ const services = [
                   <circle cx="11" cy="11" r="8"/>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                 </svg>
-                Ver detalle
+                {t.view}
               </span>
             </div>
           </div>
@@ -179,7 +196,7 @@ const services = [
   <div class="svc-modal__panel" id="modal-panel">
     <div class="svc-modal__handle" aria-hidden="true"></div>
  
-    <button class="svc-modal__close" id="modal-close" aria-label="Cerrar" type="button">
+    <button class="svc-modal__close" id="modal-close" aria-label={t.close} type="button">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
         <line x1="18" y1="6" x2="6" y2="18"/>
         <line x1="6" y1="6" x2="18" y2="18"/>
@@ -194,7 +211,7 @@ const services = [
     <div class="svc-modal__body">
       <h3 class="svc-modal__title" id="modal-title"></h3>
       <p class="svc-modal__desc" id="modal-desc"></p>
-      <p class="svc-modal__includes-label">¿Qué incluye?</p>
+      <p class="svc-modal__includes-label">{t.includes}</p>
       <ul class="svc-modal__features" id="modal-features"></ul>
       <div class="svc-modal__footer">
         <span class="svc-modal__price" id="modal-price"></span>

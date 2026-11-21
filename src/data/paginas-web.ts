@@ -10,8 +10,8 @@ export const pwMeta = {
 
 // Rutas de los otros pilares (enlaces puente)
 export const pwLinks = {
-  ads: '/publicidad-google-facebook-tijuana/',
-  crm: '/crm-gohighlevel/',
+  ads: '/publicidad-google-meta-tijuana/',
+  crm: '/crm-gohighlevel-tijuana/',
 };
 
 export const pwHero = {
@@ -288,7 +288,7 @@ export const pwFaq = {
     },
     {
       q: '¿Cómo recibo los mensajes de mis clientes?',
-      a: 'Cada página incluye botón flotante de WhatsApp y formularios de contacto. Si quieres dar seguimiento automático a cada prospecto, puedes <a href="/crm-gohighlevel/">conectar tus formularios a GoHighLevel</a>.',
+      a: 'Cada página incluye botón flotante de WhatsApp y formularios de contacto. Si quieres dar seguimiento automático a cada prospecto, puedes <a href="/crm-gohighlevel-tijuana/">conectar tus formularios a GoHighLevel</a>.',
     },
   ],
 };

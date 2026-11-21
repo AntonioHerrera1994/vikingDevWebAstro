@@ -1,8 +1,106 @@
 ---
 import '../styles/contacto.css'
+import { getLang } from '../i18n';
+
+const en = getLang(Astro.url) === 'en';
+
+// Servicios del cotizador. "friendly" es como aparece el servicio en el
+// mensaje de WhatsApp que arma scripts/cotizador.js.
+const items = en
+  ? [
+      { price: 6000, label: 'Landing Page', aria: 'Landing Page: $6,000 MXN', group: 'web', text: 'Landing Page', friendly: 'a landing page' },
+      { price: 7000, label: 'Full Website', aria: 'Full Website: $7,000 MXN', group: 'web', text: 'Full Website', friendly: 'a full website' },
+      { price: 10000, label: 'Online Store', aria: 'Online Store: $10,000 MXN', group: 'web', text: 'Online Store', friendly: 'an online store' },
+      { price: 2000, label: 'SEO Consulting & Maintenance', aria: 'SEO Consulting & Maintenance: $2,000 MXN per month', group: 'maintenance', text: 'SEO Consulting & Maintenance', note: '· $2,000/mo', friendly: 'website consulting and maintenance' },
+      { price: 1500, label: 'Meta Ads (ad spend not included)', aria: 'Meta Ads: $1,500 MXN per month (management only, ad spend not included)', group: 'ads', text: 'Meta Ads', note: '· $1,500/mo', friendly: 'Meta Ads campaigns' },
+      { price: 1500, label: 'Google Ads (ad spend not included)', aria: 'Google Ads: $1,500 MXN per month (management only, ad spend not included)', group: 'ads', text: 'Google Ads', note: '· $1,500/mo', friendly: 'Google Ads campaigns' },
+      { price: 2500, label: 'Meta Ads + Google Ads (ad spend not included)', aria: 'Meta Ads and Google Ads: $2,500 MXN per month (combined management, ad spend not included)', group: 'ads', text: 'Meta + Google Ads', note: '· $2,500/mo', friendly: 'Meta Ads and Google Ads campaigns' },
+      { price: 2500, label: 'GoHighLevel CRM', aria: 'GoHighLevel CRM: $2,500 MXN per month, platform subscription included', text: 'GoHighLevel CRM', note: '· $2,500/mo', friendly: 'a GoHighLevel CRM' },
+      { price: 0, label: 'Custom Project', aria: 'Custom Project: personalized quote', text: 'Custom Project', note: '· custom quote', friendly: 'a custom project', custom: true },
+    ]
+  : [
+      { price: 6000, label: 'Landing Page', aria: 'Landing Page: $6,000 MXN', group: 'web', text: 'Landing Page', friendly: 'una landing page' },
+      { price: 7000, label: 'Página Web Completa', aria: 'Página Web Completa: $7,000 MXN', group: 'web', text: 'Página Web Completa', friendly: 'una página web completa' },
+      { price: 10000, label: 'Tienda en Línea', aria: 'Tienda en Línea: $10,000 MXN', group: 'web', text: 'Tienda en Línea', friendly: 'una tienda en línea' },
+      { price: 2000, label: 'Consultoría SEO y Mantenimiento', aria: 'Consultoría SEO y Mantenimiento: $2,000 MXN al mes', group: 'maintenance', text: 'Consultoría SEO y Mantenimiento', note: '· $2,000/mes', friendly: 'consultoría y mantenimiento web' },
+      { price: 1500, label: 'Meta Ads (no incluye inversión)', aria: 'Meta Ads: $1,500 MXN al mes (gestión, no incluye inversión)', group: 'ads', text: 'Meta Ads', note: '· $1,500/mes', friendly: 'campañas en Meta Ads' },
+      { price: 1500, label: 'Google Ads (no incluye inversión)', aria: 'Google Ads: $1,500 MXN al mes (gestión, no incluye inversión)', group: 'ads', text: 'Google Ads', note: '· $1,500/mes', friendly: 'campañas en Google Ads' },
+      { price: 2500, label: 'Meta Ads + Google Ads (no incluye inversión)', aria: 'Meta Ads y Google Ads: $2,500 MXN al mes (gestión combinada, no incluye inversión)', group: 'ads', text: 'Meta + Google Ads', note: '· $2,500/mes', friendly: 'campañas en Meta Ads y Google Ads' },
+      { price: 2500, label: 'CRM GoHighLevel', aria: 'CRM GoHighLevel: $2,500 MXN al mes, incluye la suscripción de la plataforma', text: 'CRM GoHighLevel', note: '· $2,500/mes', friendly: 'un CRM en GoHighLevel' },
+      { price: 0, label: 'Proyecto a la Medida', aria: 'Proyecto a la Medida: cotización personalizada', text: 'Proyecto a la Medida', note: '· cotización esp.', friendly: 'un proyecto a la medida', custom: true },
+    ];
+
+// Clave estable (la etiqueta en español) para que los botones de las páginas de
+// servicio puedan marcar un servicio con data-quoter-select en ambos idiomas.
+const keys = ['Landing Page', 'Página Web Completa', 'Tienda en Línea', 'Consultoría SEO y Mantenimiento',
+  'Meta Ads (no incluye inversión)', 'Google Ads (no incluye inversión)', 'Meta Ads + Google Ads (no incluye inversión)',
+  'CRM GoHighLevel', 'Proyecto a la Medida'];
+
+const steps = en
+  ? [
+      ['Get a quote', 'Pick the services you need in the quote calculator: website, Ads campaigns or CRM. In seconds you get a real investment estimate, no fine print.'],
+      ['Send us a message', 'With one click you connect straight to WhatsApp with your quote ready. We reply within 24 hours with a proposal tailored to your business.'],
+      ['Let’s talk', 'We schedule a call or a meeting in Tijuana to understand your vision, fine-tune the details and define the exact plan. Free and with no commitment.'],
+      ['We get started', 'Once we are aligned, we kick off the project. We keep you posted at every stage with real progress, on-time deliveries and support after launch.'],
+    ]
+  : [
+      ['Cotiza tu proyecto', 'Selecciona en el cotizador los servicios que necesitas: página web, campañas de Ads o CRM. En segundos tendrás una estimación real de inversión, sin letras chiquitas.'],
+      ['Envíanos un mensaje', 'Con un clic te conectas directo a WhatsApp con tu cotización lista. Respondemos en menos de 24 horas con una propuesta personalizada para tu negocio.'],
+      ['Platiquemos', 'Agendamos una llamada o reunión en Tijuana para entender tu visión, ajustar detalles y definir el plan exacto. Sin costo ni compromiso.'],
+      ['Arrancamos', 'Una vez alineados, iniciamos el proyecto. Te mantenemos informado en cada etapa con avances reales, entregas puntuales y soporte después del lanzamiento.'],
+    ];
+
+const t = en
+  ? {
+      how: 'How does it work?',
+      title: 'Get a quote for your website or campaign',
+      subtitle: 'Select the services you need and get an instant investment estimate.',
+      legend: 'Services Needed',
+      totalLabel: 'Estimated Initial Investment:',
+      totalLabelBundle: 'Estimated Investment (includes Meta+Google bundle):',
+      custom: 'Custom quote',
+      customSuffix: ' + custom quote',
+      ctaLabel: 'Request a formal quote via WhatsApp',
+      cta: 'Request Quote',
+      msgEmpty: 'Hi VikingDev! I’m coming from the quote calculator on your website and I’d like more information about your services. Thanks!',
+      msgStart: 'Hi VikingDev! I’m coming from the quote calculator on your website and I’d like to work on ',
+      msgEnd: '. Could you give me more information? Thanks!',
+      and: ' and ',
+      locale: 'en-US',
+    }
+  : {
+      how: '¿Cómo funciona?',
+      title: 'Cotiza tu página web o campaña',
+      subtitle: 'Selecciona los servicios que necesitas y obtén un estimado de\n            inversión al instante.',
+      legend: 'Servicios Requeridos',
+      totalLabel: 'Estimado de Inversión Inicial:',
+      totalLabelBundle: 'Estimado de Inversión (incluye paquete Meta+Google):',
+      custom: 'Cotización personalizada',
+      customSuffix: ' + cotización esp.',
+      ctaLabel: 'Solicitar cotización formal por WhatsApp',
+      cta: 'Solicitar Cotización',
+      msgEmpty: 'Hola VikingDev! Vengo del cotizador de su web y me gustaría recibir más información sobre sus servicios. ¡Gracias!',
+      msgStart: 'Hola VikingDev! Vengo del cotizador de su web y me gustaría trabajar ',
+      msgEnd: '. ¿Me pueden dar más información? ¡Gracias!',
+      and: ' y ',
+      locale: 'es-MX',
+    };
 ---
 
-<section class="quoter section hero-gradient" id="cotizador" aria-labelledby="quoter-title">
+<section
+  class="quoter section hero-gradient"
+  id="cotizador"
+  aria-labelledby="quoter-title"
+  data-total-label={t.totalLabel}
+  data-total-label-bundle={t.totalLabelBundle}
+  data-custom={t.custom}
+  data-custom-suffix={t.customSuffix}
+  data-msg-empty={t.msgEmpty}
+  data-msg-start={t.msgStart}
+  data-msg-end={t.msgEnd}
+  data-and={t.and}
+  data-locale={t.locale}
+>
   <div class="container quoter__inner">
 
     <!-- ══ COLUMNA IZQUIERDA: pasos ═════════════════════════ -->
@@ -10,58 +108,18 @@ import '../styles/contacto.css'
 
       <!-- Pasos del proceso -->
       <div class="quoter__steps">
-        <span class="section-label">¿Cómo funciona?</span>
+        <span class="section-label">{t.how}</span>
 
         <ol class="quoter__steps-list" role="list">
-
-          <li class="quoter__step">
-            <div class="quoter__step-num" aria-hidden="true">01</div>
-            <div class="quoter__step-body">
-              <h3 class="quoter__step-title">Cotiza tu proyecto</h3>
-              <p class="quoter__step-desc">
-                Selecciona en el cotizador los servicios que necesitas: página
-                web, campañas de Ads o CRM. En segundos tendrás una estimación
-                real de inversión, sin letras chiquitas.
-              </p>
-            </div>
-          </li>
-
-          <li class="quoter__step">
-            <div class="quoter__step-num" aria-hidden="true">02</div>
-            <div class="quoter__step-body">
-              <h3 class="quoter__step-title">Envíanos un mensaje</h3>
-              <p class="quoter__step-desc">
-                Con un clic te conectas directo a WhatsApp con tu cotización
-                lista. Respondemos en menos de 24 horas con una propuesta
-                personalizada para tu negocio.
-              </p>
-            </div>
-          </li>
-
-          <li class="quoter__step">
-            <div class="quoter__step-num" aria-hidden="true">03</div>
-            <div class="quoter__step-body">
-              <h3 class="quoter__step-title">Platiquemos</h3>
-              <p class="quoter__step-desc">
-                Agendamos una llamada o reunión en Tijuana para entender tu
-                visión, ajustar detalles y definir el plan exacto. Sin costo
-                ni compromiso.
-              </p>
-            </div>
-          </li>
-
-          <li class="quoter__step">
-            <div class="quoter__step-num" aria-hidden="true">04</div>
-            <div class="quoter__step-body">
-              <h3 class="quoter__step-title">Arrancamos</h3>
-              <p class="quoter__step-desc">
-                Una vez alineados, iniciamos el proyecto. Te mantenemos
-                informado en cada etapa con avances reales, entregas puntuales
-                y soporte después del lanzamiento.
-              </p>
-            </div>
-          </li>
-
+          {steps.map(([title, desc], i) => (
+            <li class="quoter__step">
+              <div class="quoter__step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
+              <div class="quoter__step-body">
+                <h3 class="quoter__step-title">{title}</h3>
+                <p class="quoter__step-desc">{desc}</p>
+              </div>
+            </li>
+          ))}
         </ol>
       </div>
     </div>
@@ -72,138 +130,31 @@ import '../styles/contacto.css'
 
         <!-- Header del cotizador -->
         <div class="quoter__card-header">
-          <h2 class="quoter__card-title" id="quoter-title">Cotiza tu página web o campaña</h2>
-          <p class="quoter__card-subtitle">
-            Selecciona los servicios que necesitas y obtén un estimado de
-            inversión al instante.
-          </p>
+          <h2 class="quoter__card-title" id="quoter-title">{t.title}</h2>
+          <p class="quoter__card-subtitle">{t.subtitle}</p>
         </div>
 
         <!-- Servicios (checkboxes) -->
         <fieldset class="quoter__fieldset">
-          <legend class="quoter__legend">Servicios Requeridos</legend>
+          <legend class="quoter__legend">{t.legend}</legend>
           <div class="quoter__checkboxes">
-
-            <!-- ── Páginas web ── -->
-            <label class="quoter__check-label">
-              <input
-                type="checkbox"
-                class="quoter__checkbox"
-                data-price="6000"
-                data-label="Landing Page"
-                aria-label="Landing Page: $6,000 MXN"
-                data-group="web"
-              />
-              <span class="quoter__check-box" aria-hidden="true"></span>
-              <span class="quoter__check-text">Landing Page</span>
-            </label>
-
-            <label class="quoter__check-label">
-              <input
-                type="checkbox"
-                class="quoter__checkbox"
-                data-price="7000"
-                data-label="Página Web Completa"
-                aria-label="Página Web Completa: $7,000 MXN"
-                data-group="web"
-              />
-              <span class="quoter__check-box" aria-hidden="true"></span>
-              <span class="quoter__check-text">Página Web Completa</span>
-            </label>
-
-            <label class="quoter__check-label">
-              <input
-                type="checkbox"
-                class="quoter__checkbox"
-                data-price="10000"
-                data-label="Tienda en Línea"
-                aria-label="Tienda en Línea: $10,000 MXN"
-                data-group="web"
-              />
-              <span class="quoter__check-box" aria-hidden="true"></span>
-              <span class="quoter__check-text">Tienda en Línea</span>
-            </label>
-
-            <!-- ── Mantenimiento ── -->
-            <label class="quoter__check-label">
-              <input
-                type="checkbox"
-                class="quoter__checkbox"
-                data-price="2000"
-                data-label="Consultoría SEO y Mantenimiento"
-                aria-label="Consultoría SEO y Mantenimiento: $2,000 MXN al mes"
-                data-group="maintenance"
-              />
-              <span class="quoter__check-box" aria-hidden="true"></span>
-              <span class="quoter__check-text">Consultoría SEO y Mantenimiento <em class="quoter__check-note">· $2,000/mes</em></span>
-            </label>
-
-            <!-- ── Ads (grupo excluyente: elegir una opción) ── -->
-            <label class="quoter__check-label">
-              <input
-                type="checkbox"
-                class="quoter__checkbox"
-                data-price="1500"
-                data-label="Meta Ads (no incluye inversión)"
-                aria-label="Meta Ads: $1,500 MXN al mes (gestión, no incluye inversión)"
-                data-group="ads"
-              />
-              <span class="quoter__check-box" aria-hidden="true"></span>
-              <span class="quoter__check-text">Meta Ads <em class="quoter__check-note">· $1,500/mes</em></span>
-            </label>
-
-            <label class="quoter__check-label">
-              <input
-                type="checkbox"
-                class="quoter__checkbox"
-                data-price="1500"
-                data-label="Google Ads (no incluye inversión)"
-                aria-label="Google Ads: $1,500 MXN al mes (gestión, no incluye inversión)"
-                data-group="ads"
-              />
-              <span class="quoter__check-box" aria-hidden="true"></span>
-              <span class="quoter__check-text">Google Ads <em class="quoter__check-note">· $1,500/mes</em></span>
-            </label>
-
-            <label class="quoter__check-label">
-              <input
-                type="checkbox"
-                class="quoter__checkbox"
-                data-price="2500"
-                data-label="Meta Ads + Google Ads (no incluye inversión)"
-                aria-label="Meta Ads y Google Ads: $2,500 MXN al mes (gestión combinada, no incluye inversión)"
-                data-group="ads"
-              />
-              <span class="quoter__check-box" aria-hidden="true"></span>
-              <span class="quoter__check-text">Meta + Google Ads <em class="quoter__check-note">· $2,500/mes</em></span>
-            </label>
-
-            <!-- ── CRM ── -->
-            <label class="quoter__check-label">
-              <input
-                type="checkbox"
-                class="quoter__checkbox"
-                data-price="2500"
-                data-label="CRM GoHighLevel"
-                aria-label="CRM GoHighLevel: $2,500 MXN al mes, incluye la suscripción de la plataforma"
-              />
-              <span class="quoter__check-box" aria-hidden="true"></span>
-              <span class="quoter__check-text">CRM GoHighLevel <em class="quoter__check-note">· $2,500/mes</em></span>
-            </label>
-
-            <!-- ── A la medida ── -->
-            <label class="quoter__check-label">
-              <input
-                type="checkbox"
-                class="quoter__checkbox"
-                data-price="0"
-                data-label="Proyecto a la Medida"
-                aria-label="Proyecto a la Medida: cotización personalizada"
-              />
-              <span class="quoter__check-box" aria-hidden="true"></span>
-              <span class="quoter__check-text">Proyecto a la Medida <em class="quoter__check-note">· cotización esp.</em></span>
-            </label>
-
+            {items.map((it, i) => (
+              <label class="quoter__check-label">
+                <input
+                  type="checkbox"
+                  class="quoter__checkbox"
+                  data-price={String(it.price)}
+                  data-label={it.label}
+                  data-key={keys[i]}
+                  data-friendly={it.friendly}
+                  data-custom={it.custom ? 'true' : undefined}
+                  aria-label={it.aria}
+                  data-group={it.group}
+                />
+                <span class="quoter__check-box" aria-hidden="true"></span>
+                <span class="quoter__check-text">{it.text}{it.note && <> <em class="quoter__check-note">{it.note}</em></>}</span>
+              </label>
+            ))}
           </div>
         </fieldset>
 
@@ -213,7 +164,7 @@ import '../styles/contacto.css'
         <!-- Total + CTA -->
         <div class="quoter__footer">
           <div class="quoter__total-wrap">
-            <p class="quoter__total-label" id="quoter-total-label">Estimado de Inversión Inicial:</p>
+            <p class="quoter__total-label" id="quoter-total-label">{t.totalLabel}</p>
             <p class="quoter__total" id="quoter-total" aria-live="polite">$0 MXN</p>
           </div>
           <a
@@ -222,9 +173,9 @@ import '../styles/contacto.css'
             class="quoter__cta"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Solicitar cotización formal por WhatsApp"
+            aria-label={t.ctaLabel}
           >
-            Solicitar Cotización
+            {t.cta}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"/>
               <polyline points="12 5 19 12 12 19"/>

@@ -1,6 +1,10 @@
 ---
 import '../../styles/web/pw-seo.css';
-import { pwSeo } from '../../data/paginas-web';
+import * as pwEs from '../../data/paginas-web';
+import * as pwEn from '../../data/en/paginas-web';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { pwSeo } = en ? pwEn : pwEs;
 
 const check = '<polyline points="20 6 9 17 4 12"/>';
 ---
@@ -27,7 +31,7 @@ const check = '<polyline points="20 6 9 17 4 12"/>';
       </ol>
 
       <div class="pw-seo__card" data-reveal>
-        <span class="pw-seo__tag">Servicio recurrente</span>
+        <span class="pw-seo__tag">{en ? 'Recurring service' : 'Servicio recurrente'}</span>
         <div class="pw-seo__price-row">
           <span class="pw-seo__price">{pwSeo.price}</span>
           <span class="pw-seo__period">{pwSeo.period}</span>

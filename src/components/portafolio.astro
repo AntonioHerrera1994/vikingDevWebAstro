@@ -1,19 +1,68 @@
 ---
 import '../styles/portafolio.css'
-import { vikingProjects, snitchProjects } from '../data/projects';
+import { vikingProjects as vikingEs, snitchProjects as snitchEs, type Project } from '../data/projects';
+import { enProjects, enCategory } from '../data/en/projects';
+import { getLang } from '../i18n';
 
-const filterOptions = [
-  { value: 'todos', label: 'Todos' },
-  { value: 'tecnologia', label: 'Tecnología' },
-  { value: 'salud', label: 'Salud' },
-  { value: 'belleza', label: 'Belleza y Cuidado' },
-  { value: 'bienes-raices', label: 'Bienes Raíces' },
-  { value: 'transporte', label: 'Transporte' },
-  { value: 'educacion', label: 'Educación' },
-  { value: 'restaurante', label: 'Restaurante' },
-  { value: 'industrial', label: 'Industrial' },
-  { value: 'otro', label: 'Otro' },
-];
+const en = getLang(Astro.url) === 'en';
+
+// En inglés se sustituyen solo los textos; imágenes, URLs y filtros son los mismos
+const translate = (list: Project[]): Project[] =>
+  en
+    ? list.map((p) => ({
+        ...p,
+        ...enProjects[p.title],
+        category: enCategory[p.category] ?? p.category,
+      }))
+    : list;
+const vikingProjects = translate(vikingEs);
+const snitchProjects = translate(snitchEs);
+
+const filterOptions = en
+  ? [
+      { value: 'todos', label: 'All' },
+      { value: 'tecnologia', label: 'Technology' },
+      { value: 'salud', label: 'Health' },
+      { value: 'belleza', label: 'Beauty & Care' },
+      { value: 'bienes-raices', label: 'Real Estate' },
+      { value: 'transporte', label: 'Transportation' },
+      { value: 'educacion', label: 'Education' },
+      { value: 'restaurante', label: 'Restaurants' },
+      { value: 'industrial', label: 'Industrial' },
+      { value: 'otro', label: 'Other' },
+    ]
+  : [
+      { value: 'todos', label: 'Todos' },
+      { value: 'tecnologia', label: 'Tecnología' },
+      { value: 'salud', label: 'Salud' },
+      { value: 'belleza', label: 'Belleza y Cuidado' },
+      { value: 'bienes-raices', label: 'Bienes Raíces' },
+      { value: 'transporte', label: 'Transporte' },
+      { value: 'educacion', label: 'Educación' },
+      { value: 'restaurante', label: 'Restaurante' },
+      { value: 'industrial', label: 'Industrial' },
+      { value: 'otro', label: 'Otro' },
+    ];
+
+const t = en
+  ? {
+      vLabel: 'VikingDev Portfolio', vTitle: 'Website projects in Tijuana',
+      vSub: 'Websites, online stores and landing pages we have built for local and international businesses.',
+      vNav: 'VikingDev carousel navigation', filter: 'Filter by category', prev: 'Previous project', next: 'Next project',
+      visit: 'Visit website', visitOf: 'Visit the website of', empty: 'No projects in this category yet.', dots: 'Carousel position',
+      sLabel: 'Snitch Agency Portfolio', sTitle: 'Branding and brand design in Tijuana',
+      sSub: 'Visual identity, logos and creative content developed by our partner Snitch Agency.',
+      sNav: 'Snitch Agency carousel navigation',
+    }
+  : {
+      vLabel: 'Portafolio VikingDev', vTitle: 'Proyectos de páginas web en Tijuana',
+      vSub: '      Páginas web, tiendas en línea y landing pages que hemos creado para negocios locales e internacionales.',
+      vNav: 'Navegación carrusel VikingDev', filter: 'Filtrar por categoría', prev: 'Proyecto anterior', next: 'Siguiente proyecto',
+      visit: 'Ver sitio web', visitOf: 'Ver sitio web de', empty: 'No hay proyectos en esta categoría por el momento.', dots: 'Posición en el carrusel',
+      sLabel: 'Portafolio Snitch Agency', sTitle: 'Branding y diseño de marca en Tijuana',
+      sSub: 'Identidad visual, logotipos y contenido creativo desarrollados por nuestro socio Snitch Agency.',
+      sNav: 'Navegación carrusel Snitch Agency',
+    };
 
 /* Cuenta proyectos por categoría dentro de una lista */
 function countByCategory(list: typeof vikingProjects) {
@@ -38,25 +87,25 @@ const snitchCounts = countByCategory(snitchProjects);
 
       <div class="portfolio__header">
         <div class="portfolio__header-left">
-          <span class="section-label">Portafolio VikingDev</span>
-          <h2 class="section-title" id="portfolio-title">Proyectos de páginas web en Tijuana</h2>
-          <p class="section-subtitle">      Páginas web, tiendas en línea y landing pages que hemos creado para negocios locales e internacionales.</p>
+          <span class="section-label">{t.vLabel}</span>
+          <h2 class="section-title" id="portfolio-title">{t.vTitle}</h2>
+          <p class="section-subtitle">{t.vSub}</p>
         </div>
-        <div class="portfolio__nav" aria-label="Navegación carrusel VikingDev">
+        <div class="portfolio__nav" aria-label={t.vNav}>
           <div class="portfolio__filter">
-            <label class="portfolio__filter-label" for="portfolio-filter-vikingdev">Filtrar por categoría</label>
+            <label class="portfolio__filter-label" for="portfolio-filter-vikingdev">{t.filter}</label>
             <select class="portfolio__filter-select" id="portfolio-filter-vikingdev" data-filter-select>
              {filterOptions.map((opt) => (
  <option value={opt.value}>{opt.label} ({vikingCounts[opt.value]})</option>
   ))}
             </select>
           </div>
-          <button class="portfolio__arrow portfolio__arrow--prev" aria-label="Proyecto anterior" type="button">
+          <button class="portfolio__arrow portfolio__arrow--prev" aria-label={t.prev} type="button">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="15 18 9 12 15 6"/>
             </svg>
           </button>
-          <button class="portfolio__arrow portfolio__arrow--next" aria-label="Siguiente proyecto" type="button">
+          <button class="portfolio__arrow portfolio__arrow--next" aria-label={t.next} type="button">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="9 18 15 12 9 6"/>
             </svg>
@@ -89,9 +138,9 @@ const snitchCounts = countByCategory(snitchProjects);
                   class="portfolio__link"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Ver sitio web de ${p.title}`}
+                  aria-label={`${t.visitOf} ${p.title}`}
                 >
-                  Ver sitio web
+                  {t.visit}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12"/>
                     <polyline points="12 5 19 12 12 19"/>
@@ -103,10 +152,10 @@ const snitchCounts = countByCategory(snitchProjects);
         </ul>
       </div>
 
-      <p class="portfolio__empty" hidden>No hay proyectos en esta categoría por el momento.</p>
+      <p class="portfolio__empty" hidden>{t.empty}</p>
 
       <!-- Dots -->
-      <div class="portfolio__dots" aria-label="Posición en el carrusel"></div>
+      <div class="portfolio__dots" aria-label={t.dots}></div>
     </div>
 
     <!-- Divider -->
@@ -117,25 +166,25 @@ const snitchCounts = countByCategory(snitchProjects);
 
       <div class="portfolio__header">
         <div class="portfolio__header-left">
-          <span class="section-label">Portafolio Snitch Agency</span>
-          <h2 class="section-title">Branding y diseño de marca en Tijuana</h2>
-          <p class="section-subtitle">Identidad visual, logotipos y contenido creativo desarrollados por nuestro socio Snitch Agency.</p>
+          <span class="section-label">{t.sLabel}</span>
+          <h2 class="section-title">{t.sTitle}</h2>
+          <p class="section-subtitle">{t.sSub}</p>
         </div>
-        <div class="portfolio__nav" aria-label="Navegación carrusel Snitch Agency">
+        <div class="portfolio__nav" aria-label={t.sNav}>
           <div class="portfolio__filter">
-            <label class="portfolio__filter-label" for="portfolio-filter-snitch">Filtrar por categoría</label>
+            <label class="portfolio__filter-label" for="portfolio-filter-snitch">{t.filter}</label>
             <select class="portfolio__filter-select" id="portfolio-filter-snitch" data-filter-select>
              {filterOptions.map((opt) => (
     <option value={opt.value}>{opt.label} ({snitchCounts[opt.value]})</option>
   ))}
             </select>
           </div>
-          <button class="portfolio__arrow portfolio__arrow--prev" aria-label="Proyecto anterior" type="button">
+          <button class="portfolio__arrow portfolio__arrow--prev" aria-label={t.prev} type="button">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="15 18 9 12 15 6"/>
             </svg>
           </button>
-          <button class="portfolio__arrow portfolio__arrow--next" aria-label="Siguiente proyecto" type="button">
+          <button class="portfolio__arrow portfolio__arrow--next" aria-label={t.next} type="button">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="9 18 15 12 9 6"/>
             </svg>
@@ -167,9 +216,9 @@ const snitchCounts = countByCategory(snitchProjects);
                   class="portfolio__link"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Ver sitio web de ${p.title}`}
+                  aria-label={`${t.visitOf} ${p.title}`}
                 >
-                  Ver sitio web
+                  {t.visit}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12"/>
                     <polyline points="12 5 19 12 12 19"/>
@@ -181,9 +230,9 @@ const snitchCounts = countByCategory(snitchProjects);
         </ul>
       </div>
 
-      <p class="portfolio__empty" hidden>No hay proyectos en esta categoría por el momento.</p>
+      <p class="portfolio__empty" hidden>{t.empty}</p>
 
-      <div class="portfolio__dots" aria-label="Posición en el carrusel"></div>
+      <div class="portfolio__dots" aria-label={t.dots}></div>
     </div>
 
   </div>

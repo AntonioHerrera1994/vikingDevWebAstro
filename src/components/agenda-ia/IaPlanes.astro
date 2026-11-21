@@ -1,6 +1,10 @@
 ---
 import '../../styles/web/ia-planes.css';
-import { iaPlanes as d } from '../../data/agenda-ia';
+import * as iaEs from '../../data/agenda-ia';
+import * as iaEn from '../../data/en/agenda-ia';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { iaPlanes: d } = en ? iaEn : iaEs;
 
 const check = '<polyline points="20 6 9 17 4 12"/>';
 ---
@@ -15,10 +19,10 @@ const check = '<polyline points="20 6 9 17 4 12"/>';
     </header>
 
     <!-- Selector mensual / anual -->
-    <div class="ia-plans__toggle" role="group" aria-label="Periodo de pago" data-reveal>
-      <button type="button" class="ia-plans__period" data-period="mensual" aria-pressed="true">Mensual</button>
+    <div class="ia-plans__toggle" role="group" aria-label={en ? 'Billing period' : 'Periodo de pago'} data-reveal>
+      <button type="button" class="ia-plans__period" data-period="mensual" aria-pressed="true">{en ? 'Monthly' : 'Mensual'}</button>
       <button type="button" class="ia-plans__period" data-period="anual" aria-pressed="false">
-        Anual <span class="ia-plans__save">2 meses gratis</span>
+        {en ? 'Annual' : 'Anual'} <span class="ia-plans__save">{en ? '2 months free' : '2 meses gratis'}</span>
       </button>
     </div>
 
@@ -35,7 +39,7 @@ const check = '<polyline points="20 6 9 17 4 12"/>';
             <span class="ia-plans__per">{d.period}</span>
           </p>
           <p class="ia-plans__annual" data-annual-note hidden>
-            Pago anual: <strong data-annual-total={p.priceValue * 10}>${(p.priceValue * 10).toLocaleString('es-MX')}</strong> al año
+            {en ? 'Billed annually:' : 'Pago anual:'} <strong data-annual-total={p.priceValue * 10}>${(p.priceValue * 10).toLocaleString('es-MX')}</strong> {en ? 'MXN per year' : 'al año'}
           </p>
 
           <ul class="pw-checklist ia-plans__features">
@@ -60,7 +64,7 @@ const check = '<polyline points="20 6 9 17 4 12"/>';
     <!-- Incluido + valor de VikingDev -->
     <div class="ia-plans__extras">
       <div class="ia-plans__box" data-reveal>
-        <h3 class="ia-plans__box-title">Incluido en todos los planes</h3>
+        <h3 class="ia-plans__box-title">{en ? 'Included in every plan' : 'Incluido en todos los planes'}</h3>
         <ul class="pw-checklist ia-plans__cols">
           {d.included.map((f) => (
             <li>

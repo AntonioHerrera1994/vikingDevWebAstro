@@ -1,7 +1,11 @@
 ---
 
 import '../../styles/web/ia-demo.css';
-import { iaDemo as d } from '../../data/agenda-ia';
+import * as iaEs from '../../data/agenda-ia';
+import * as iaEn from '../../data/en/agenda-ia';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { iaDemo: d } = en ? iaEn : iaEs;
 
 const fmtTime = (t: string) => {
   const [h, m] = t.split(':').map(Number);
@@ -24,7 +28,8 @@ const { state } = d;
       <p class="section-subtitle">{d.intro}</p>
     </header>
 
-    <div class="ia-demo__grid">
+    <!-- En inglés el simulador se queda en español (el idioma del agente) -->
+    <div class="ia-demo__grid" lang={en ? 'es' : undefined}>
 
       <!-- ── Chat con el agente ─────────────────────────── -->
       <div class="ia-demo__app" data-reveal>

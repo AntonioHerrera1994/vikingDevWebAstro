@@ -7,6 +7,8 @@ interface Props {
   data: PlatformData;
   reverse?: boolean;
 }
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
 const { data: d, reverse = false } = Astro.props;
 
 const check = '<polyline points="20 6 9 17 4 12"/>';
@@ -27,7 +29,7 @@ const link = '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path
         <h2 class="section-title" id={`${d.id}-title`}>{d.h2}</h2>
         <p class="camp-pf__lead">{d.lead}</p>
 
-        <ul class="camp-pf__formats" aria-label="Formatos">
+        <ul class="camp-pf__formats" aria-label={en ? 'Formats' : 'Formatos'}>
           {d.formats.map((f) => <li>{f}</li>)}
         </ul>
 
@@ -45,7 +47,7 @@ const link = '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path
     <!-- Precio + incluye en franja horizontal -->
     <div class="camp-pf__plan glass-panel" data-reveal>
       <div class="camp-pf__price-col">
-        <span class="camp-pf__plan-label">Gestión de {d.label}</span>
+        <span class="camp-pf__plan-label">{en ? `${d.label} management` : `Gestión de ${d.label}`}</span>
         <div class="camp-pf__price-row">
           <span class="camp-pf__price">{d.price}</span>
           <span class="camp-pf__period">{d.period}</span>

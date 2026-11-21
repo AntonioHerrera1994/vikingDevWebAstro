@@ -7,12 +7,18 @@ import imgTec3 from '../assets/grises/3.webp';
 import imgTec4 from '../assets/grises/4.webp'
 import imgTec5 from '../assets/grises/5.webp'
 import imgTec6 from '../assets/grises/6.webp'
+import { getLang } from '../i18n';
+
+const en = getLang(Astro.url) === 'en';
+const t = en
+  ? { aria: 'Our strategic partners', label: 'Our Strategic Partners', partner: 'strategic partner of VikingDev' }
+  : { aria: 'Nuestros socios estratégicos', label: 'Nuestros Socios Estratégicos', partner: 'socio estratégico de VikingDev' };
 ---
 
-<section class="partners" aria-label="Nuestros socios estratégicos">
+<section class="partners" aria-label={t.aria}>
   <div class="container partners__inner">
 
-    <p class="partners__label">Nuestros Socios Estratégicos</p>
+    <p class="partners__label">{t.label}</p>
 
     <ul class="partners__list" role="list">
 
@@ -23,7 +29,7 @@ import imgTec6 from '../assets/grises/6.webp'
           class="partners__link"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Snitch Agency — socio estratégico de VikingDev"
+          aria-label={`Snitch Agency — ${t.partner}`}
         >
           <img
             src={SnitchLogo.src}
@@ -44,7 +50,7 @@ import imgTec6 from '../assets/grises/6.webp'
           class="partners__link"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Ikari — socio estratégico de VikingDev"
+          aria-label={`Ikari — ${t.partner}`}
         >
           <img
             src="https://ikaricrm.com/_astro/ikarilogo.Ch4RmPql.png"

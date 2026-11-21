@@ -1,6 +1,17 @@
 ---
 import '../../styles/web/camp-hero.css';
-import { adHero } from '../../data/publicidad';
+import * as adEs from '../../data/publicidad';
+import * as adEn from '../../data/en/publicidad';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { adHero } = en ? adEn : adEs;
+const t = en
+  ? { crumbs: 'Breadcrumb', home: 'Home', homeHref: '/en/', page: 'Google & Facebook advertising', facts: 'Key facts', cta1: 'Get a campaign quote', cta2: 'Estimate your investment',
+      query: 'dental clinic in tijuana', sponsored: 'Sponsored', url: 'yourbusiness.com', headline: 'Dental Clinic in Tijuana · Book Today',
+      biz: 'Your business', ad: 'Sponsored', send: 'Send message', lead: 'New lead', fromAd: 'from your ad' }
+  : { crumbs: 'Migas de pan', home: 'Inicio', homeHref: '/', page: 'Publicidad en Google y Facebook', facts: 'Datos clave', cta1: 'Cotiza tu campaña', cta2: 'Calcula tu inversión',
+      query: 'clínica dental en tijuana', sponsored: 'Patrocinado', url: 'tunegocio.com', headline: 'Clínica Dental en Tijuana · Agenda Hoy',
+      biz: 'Tu negocio', ad: 'Publicidad', send: 'Enviar mensaje', lead: 'Nuevo prospecto', fromAd: 'desde tu anuncio' };
 ---
 
 <section class="camp-hero hero-gradient" aria-labelledby="camp-hero-title">
@@ -8,10 +19,10 @@ import { adHero } from '../../data/publicidad';
 
     <!-- ── Copy ─────────────────────────────────────────── -->
     <div class="camp-hero__copy">
-      <nav class="camp-hero__crumbs" aria-label="Migas de pan">
-        <a href="/">Inicio</a>
+      <nav class="camp-hero__crumbs" aria-label={t.crumbs}>
+        <a href={t.homeHref}>{t.home}</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">Publicidad en Google y Facebook</span>
+        <span aria-current="page">{t.page}</span>
       </nav>
 
       <h1 class="camp-hero__h1" id="camp-hero-title">
@@ -20,13 +31,13 @@ import { adHero } from '../../data/publicidad';
 
       <p class="camp-hero__intro">{adHero.intro}</p>
 
-      <ul class="camp-hero__chips" aria-label="Datos clave">
+      <ul class="camp-hero__chips" aria-label={t.facts}>
         {adHero.chips.map((chip) => <li class="camp-hero__chip">{chip}</li>)}
       </ul>
 
       <div class="camp-hero__actions">
-        <a href="#cotizador" class="btn btn--primary">Cotiza tu campaña</a>
-        <a href="#inversion" class="btn btn--outline">Calcula tu inversión</a>
+        <a href="#cotizador" class="btn btn--primary">{t.cta1}</a>
+        <a href="#inversion" class="btn btn--outline">{t.cta2}</a>
       </div>
 
       <p class="camp-hero__proof">
@@ -43,12 +54,12 @@ import { adHero } from '../../data/publicidad';
       <div class="camp-hero__search glass-panel">
         <div class="camp-hero__bar">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <span>clínica dental en tijuana</span>
+          <span>{t.query}</span>
         </div>
         <div class="camp-hero__result">
-          <span class="camp-hero__sponsored">Patrocinado</span>
-          <span class="camp-hero__url">tunegocio.com</span>
-          <strong class="camp-hero__headline">Clínica Dental en Tijuana · Agenda Hoy</strong>
+          <span class="camp-hero__sponsored">{t.sponsored}</span>
+          <span class="camp-hero__url">{t.url}</span>
+          <strong class="camp-hero__headline">{t.headline}</strong>
           <span class="camp-hero__line"></span>
           <span class="camp-hero__line camp-hero__line--short"></span>
         </div>
@@ -63,13 +74,13 @@ import { adHero } from '../../data/publicidad';
         <div class="camp-hero__social-head">
           <span class="camp-hero__dot-avatar"></span>
           <span class="camp-hero__social-meta">
-            <strong>Tu negocio</strong>
-            <small>Publicidad</small>
+            <strong>{t.biz}</strong>
+            <small>{t.ad}</small>
           </span>
         </div>
         <div class="camp-hero__social-img"></div>
         <div class="camp-hero__social-cta">
-          <span>Enviar mensaje</span>
+          <span>{t.send}</span>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </div>
       </div>
@@ -82,7 +93,7 @@ import { adHero } from '../../data/publicidad';
         <span class="camp-hero__toast-icon">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
         </span>
-        <span><strong>Nuevo prospecto</strong><small>desde tu anuncio</small></span>
+        <span><strong>{t.lead}</strong><small>{t.fromAd}</small></span>
       </div>
     </div>
 

@@ -1,7 +1,12 @@
 ---
 import '../../styles/web/pw-beneficios.css';
 import '../../styles/web/ia-agentes.css';
-import { iaAgentes as d, type IaIcon } from '../../data/agenda-ia';
+import * as iaEs from '../../data/agenda-ia';
+import * as iaEn from '../../data/en/agenda-ia';
+import { type IaIcon } from '../../data/agenda-ia';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { iaAgentes: d } = en ? iaEn : iaEs;
 
 const icons: Record<IaIcon, string> = {
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -29,7 +34,7 @@ const icons: Record<IaIcon, string> = {
           </span>
           <h3 class="pw-benefits__title">{b.title}</h3>
           <p class="pw-benefits__text">{b.text}</p>
-          <span class="ia-command ia-agents__command">{b.command}</span>
+          <span class="ia-command ia-agents__command" lang={en ? 'es' : undefined}>{b.command}</span>
         </li>
       ))}
     </ul>

@@ -1,40 +1,59 @@
 ---
 import '../styles/mainhead.css'
+import { getLang } from '../i18n';
+
+const en = getLang(Astro.url) === 'en';
+const t = en
+  ? {
+      aria: 'VikingDev — Web development agency in Tijuana',
+      badge: 'Websites · Ads · GoHighLevel Experts',
+      h1a: 'Digital marketing in Tijuana that turns clicks into', h1b: 'clients',
+      sub: 'We build websites in Tijuana designed to sell, launch profitable Google and Meta Ads campaigns, and automate your lead follow-up with GoHighLevel. Marketing focused on measurable results, not likes.',
+      cta1: 'Get Your Free Project Quote', cta2: 'View Portfolio',
+      proof: 'Reply in under 24 hrs · Tijuana, Baja California',
+      l1: 'Websites', l2: 'Google &amp; Meta Ads', l3: 'HighLevel CRM', l4: 'Digital Consulting',
+    }
+  : {
+      aria: 'VikingDev — Agencia de desarrollo web en Tijuana',
+      badge: 'Páginas Web · Ads · Expertos en GoHighLevel',
+      h1a: 'Marketing digital en Tijuana que convierte clics en', h1b: 'clientes',
+      sub: 'Creamos páginas web en Tijuana diseñadas para vender, lanzamos campañas rentables en Google y Meta Ads, y automatizamos tu seguimiento de prospectos con GoHighLevel. Marketing enfocado en resultados medibles, no en likes.',
+      cta1: 'Cotiza Tu Proyecto Gratis', cta2: 'Ver Portafolio',
+      proof: 'Respuesta en menos de 24 hrs · Tijuana, Baja California',
+      l1: 'Páginas Web', l2: 'Google &amp; Meta Ads', l3: 'CRM HighLevel', l4: 'Consultoría Digital',
+    };
 ---
 
-<section class="hero hero-gradient" aria-label="VikingDev — Agencia de desarrollo web en Tijuana">
+<section class="hero hero-gradient" aria-label={t.aria}>
   <div class="container hero__inner">
 
     <!-- ─── Columna izquierda: copy ──────────────────────── -->
       <div class="hero__copy">
 
       <span class="hero__badge">
-        Páginas Web · Ads · Expertos en GoHighLevel
+        {t.badge}
       </span>
 
       <h1 class="hero__h1">
-        Marketing digital en Tijuana que convierte clics en <span class="hero__accent">clientes</span>.
+        {t.h1a} <span class="hero__accent">{t.h1b}</span>.
       </h1>
 
       <p class="hero__sub">
-        Creamos páginas web en Tijuana diseñadas para vender, lanzamos campañas
-        rentables en Google y Meta Ads, y automatizamos tu seguimiento de
-        prospectos con GoHighLevel. Marketing enfocado en resultados medibles,
-        no en likes.
+        {t.sub}
       </p>
 
       <div class="hero__actions">
         <a href="#cotizador" class="btn btn--primary hero__btn-primary">
-          Cotiza Tu Proyecto Gratis
+          {t.cta1}
         </a>
         <a href="#proyectos" class="btn btn--outline hero__btn-outline">
-          Ver Portafolio
+          {t.cta2}
         </a>
       </div>
 
       <p class="hero__proof">
         <span class="hero__proof-dot" aria-hidden="true"></span>
-        Respuesta en menos de 24 hrs · Tijuana, Baja California
+        {t.proof}
       </p>
 
     </div>
@@ -67,7 +86,7 @@ import '../styles/mainhead.css'
               <rect x="22" y="20" width="116" height="62" rx="4" fill="var(--color-secondary)" fill-opacity="0.05"/>
             </svg>
           </div>
-          <span class="hero__illus-label">Páginas Web</span>
+          <span class="hero__illus-label">{t.l1}</span>
         </div>
 
         <!-- Card 2: Google & Meta Ads -->
@@ -94,7 +113,7 @@ import '../styles/mainhead.css'
               <rect x="110" y="22" width="16" height="78" rx="3" fill="var(--color-secondary-container)" fill-opacity="0.35"/>
             </svg>
           </div>
-          <span class="hero__illus-label">Google &amp; Meta Ads</span>
+          <span class="hero__illus-label" set:html={t.l2} />
         </div>
 
         <!-- Card 3: CRM -->
@@ -123,7 +142,7 @@ import '../styles/mainhead.css'
               <circle cx="140" cy="96" r="12" fill="var(--color-secondary-container)" fill-opacity="0.12"/>
             </svg>
           </div>
-          <span class="hero__illus-label">CRM HighLevel</span>
+          <span class="hero__illus-label">{t.l3}</span>
         </div>
 
         <!-- Card 4: Consultoría Digital -->
@@ -145,7 +164,7 @@ import '../styles/mainhead.css'
               <path d="M128 20 L131 29 L140 29 L133 35 L136 44 L128 38 L120 44 L123 35 L116 29 L125 29 Z" fill="var(--color-secondary-container)" fill-opacity="0.22"/>
             </svg>
           </div>
-          <span class="hero__illus-label">Consultoría Digital</span>
+          <span class="hero__illus-label">{t.l4}</span>
         </div>
 
       </div>

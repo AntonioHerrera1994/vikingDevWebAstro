@@ -1,6 +1,10 @@
 ---
 import '../../styles/web/camp-combo.css';
-import { adCombo as d } from '../../data/publicidad';
+import * as adEs from '../../data/publicidad';
+import * as adEn from '../../data/en/publicidad';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { adCombo: d } = en ? adEn : adEs;
 
 const check = '<polyline points="20 6 9 17 4 12"/>';
 ---
@@ -15,14 +19,14 @@ const check = '<polyline points="20 6 9 17 4 12"/>';
 
       <!-- Diagrama: las dos plataformas se cruzan en el retargeting -->
       <div class="camp-combo__venn" aria-hidden="true">
-        <span class="camp-combo__circle camp-combo__circle--g">Google<br />te buscan</span>
-        <span class="camp-combo__circle camp-combo__circle--m">Meta<br />te descubren</span>
-        <span class="camp-combo__center">Retargeting<br />cruzado</span>
+        <span class="camp-combo__circle camp-combo__circle--g">Google<br />{en ? 'they search' : 'te buscan'}</span>
+        <span class="camp-combo__circle camp-combo__circle--m">Meta<br />{en ? 'they discover' : 'te descubren'}</span>
+        <span class="camp-combo__center">{en ? 'Cross' : 'Retargeting'}<br />{en ? 'retargeting' : 'cruzado'}</span>
       </div>
     </div>
 
     <div class="camp-combo__card" data-reveal>
-      <span class="camp-combo__badge">★ Ahorra más</span>
+      <span class="camp-combo__badge">{en ? '★ Best value' : '★ Ahorra más'}</span>
       <div class="camp-combo__price-row">
         <s class="camp-combo__was">{d.compareAt}</s>
         <span class="camp-combo__price">{d.price}</span>

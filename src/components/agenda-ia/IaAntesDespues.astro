@@ -1,7 +1,11 @@
 ---
 
 import '../../styles/web/hl-antes-despues.css';
-import { iaAntesDespues as d } from '../../data/agenda-ia';
+import * as iaEs from '../../data/agenda-ia';
+import * as iaEn from '../../data/en/agenda-ia';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { iaAntesDespues: d } = en ? iaEn : iaEs;
 
 const x = '<path d="M18 6 6 18M6 6l12 12"/>';
 const check = '<polyline points="20 6 9 17 4 12"/>';
@@ -16,15 +20,15 @@ const check = '<polyline points="20 6 9 17 4 12"/>';
       <p class="section-subtitle">{d.intro}</p>
     </header>
 
-    <div class="hl-ba__switch" role="group" aria-label="Comparar">
-      <button type="button" class="hl-ba__opt" data-ba-set="antes" aria-pressed="false">Hoy</button>
-      <button type="button" class="hl-ba__opt" data-ba-set="despues" aria-pressed="true">Con agenda con IA</button>
+    <div class="hl-ba__switch" role="group" aria-label={en ? 'Compare' : 'Comparar'}>
+      <button type="button" class="hl-ba__opt" data-ba-set="antes" aria-pressed="false">{en ? 'Today' : 'Hoy'}</button>
+      <button type="button" class="hl-ba__opt" data-ba-set="despues" aria-pressed="true">{en ? 'With AI scheduling' : 'Con agenda con IA'}</button>
       <span class="hl-ba__thumb" aria-hidden="true"></span>
     </div>
 
     <div class="hl-ba__grid">
       <div class="hl-ba__panel hl-ba__panel--antes" data-ba-panel="antes" data-reveal>
-        <h3 class="hl-ba__title">Hoy</h3>
+        <h3 class="hl-ba__title">{en ? 'Today' : 'Hoy'}</h3>
         <ul class="hl-ba__list">
           {d.antes.map((item) => (
             <li>
@@ -42,7 +46,7 @@ const check = '<polyline points="20 6 9 17 4 12"/>';
       </span>
 
       <div class="hl-ba__panel hl-ba__panel--despues" data-ba-panel="despues" data-reveal>
-        <h3 class="hl-ba__title">Con tu agenda con IA</h3>
+        <h3 class="hl-ba__title">{en ? 'With your AI scheduling agent' : 'Con tu agenda con IA'}</h3>
         <ul class="hl-ba__list">
           {d.despues.map((item) => (
             <li>

@@ -2,6 +2,38 @@
 import '../styles/servicios.css'
 import CodiceVisual from '../assets/metodo.webp';
 import CodiceLogo from '../assets/VECTOR.svg';
+import { getLang } from '../i18n';
+
+const en = getLang(Astro.url) === 'en';
+const t = en
+  ? {
+      imgAlt: 'CodiceAgents — scheduling, clients and finance dashboard',
+      logoLabel: 'Visit CodiceAgents — AI agent for appointments, clients and finances',
+      label: 'An AI Agent for Your Business',
+      h2a: 'You take care of your clients.', h2b: 'The agent runs your business.',
+      desc: 'An AI platform in Spanish that brings scheduling, clients and finances together in one conversational flow. You talk naturally and the agent takes action — no endless forms or cluttered screens.',
+      b: [
+        ['Scheduling Agent', 'Book, charge and reschedule appointments by talking.'],
+        ['Finance Agent', 'Your numbers for the day, without opening Excel.'],
+        ['Setup Agent', 'Hours, team and services in minutes.'],
+        ['Clients Agent', 'Directory and history always up to date.'],
+      ],
+      cta: 'Discover CodiceAgents',
+    }
+  : {
+      imgAlt: 'CodiceAgents — panel de agenda, clientes y finanzas',
+      logoLabel: 'Visitar CodiceAgents — agente de IA para citas, clientes y finanzas',
+      label: 'Un Agente de IA para tu Negocio',
+      h2a: 'Tú atiendes a tus clientes.', h2b: 'El agente administra tu negocio.',
+      desc: 'Una plataforma de IA en español que une agenda, clientes y finanzas en\n        un solo flujo conversacional. Hablas con naturalidad y el agente\n        ejecuta la acción — sin formularios eternos ni pantallas densas.',
+      b: [
+        ['Agente de Agenda', 'Agenda, cobra y reorganiza citas hablando.'],
+        ['Agente Financiero', 'Tus números del día, sin abrir Excel.'],
+        ['Agente de Setup', 'Horarios, equipo y servicios en minutos.'],
+        ['Agente de Clientes', 'Directorio e historial siempre al día.'],
+      ],
+      cta: 'Conocer CodiceAgents',
+    };
 ---
 <section class="codice" aria-labelledby="codice-title">
   <div class="container codice__inner">
@@ -9,7 +41,7 @@ import CodiceLogo from '../assets/VECTOR.svg';
     <!-- ─── Columna izquierda: imagen + stat ──────────────── -->
     <div class="codice__visual">
 
-      <img src={CodiceVisual.src} alt="CodiceAgents — panel de agenda, clientes y finanzas" class="codice__img" />
+      <img src={CodiceVisual.src} alt={t.imgAlt} class="codice__img" />
 
   
     </div>
@@ -23,25 +55,23 @@ import CodiceLogo from '../assets/VECTOR.svg';
         class="codice__logo-link"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Visitar CodiceAgents — agente de IA para citas, clientes y finanzas"
+        aria-label={t.logoLabel}
       >
         <img src={CodiceLogo.src} alt="CodiceAgents" class="codice__logo" />
       </a>
 
       <!-- Label -->
-      <span class="codice__label">Un Agente de IA para tu Negocio</span>
+      <span class="codice__label">{t.label}</span>
 
       <!-- H2 -->
       <h2 class="codice__title" id="codice-title">
-        Tú atiendes a tus clientes.<br />
-        El agente administra tu negocio.
+        {t.h2a}<br />
+        {t.h2b}
       </h2>
 
       <!-- Descripción -->
       <p class="codice__desc">
-        Una plataforma de IA en español que une agenda, clientes y finanzas en
-        un solo flujo conversacional. Hablas con naturalidad y el agente
-        ejecuta la acción — sin formularios eternos ni pantallas densas.
+        {t.desc}
       </p>
 
 
@@ -59,8 +89,8 @@ import CodiceLogo from '../assets/VECTOR.svg';
             </svg>
           </span>
           <div>
-            <p class="codice__benefit-title">Agente de Agenda</p>
-            <p class="codice__benefit-desc">Agenda, cobra y reorganiza citas hablando.</p>
+            <p class="codice__benefit-title">{t.b[0][0]}</p>
+            <p class="codice__benefit-desc">{t.b[0][1]}</p>
           </div>
         </div>
 
@@ -72,8 +102,8 @@ import CodiceLogo from '../assets/VECTOR.svg';
             </svg>
           </span>
           <div>
-            <p class="codice__benefit-title">Agente Financiero</p>
-            <p class="codice__benefit-desc">Tus números del día, sin abrir Excel.</p>
+            <p class="codice__benefit-title">{t.b[1][0]}</p>
+            <p class="codice__benefit-desc">{t.b[1][1]}</p>
           </div>
         </div>
 
@@ -85,8 +115,8 @@ import CodiceLogo from '../assets/VECTOR.svg';
             </svg>
           </span>
           <div>
-            <p class="codice__benefit-title">Agente de Setup</p>
-            <p class="codice__benefit-desc">Horarios, equipo y servicios en minutos.</p>
+            <p class="codice__benefit-title">{t.b[2][0]}</p>
+            <p class="codice__benefit-desc">{t.b[2][1]}</p>
           </div>
         </div>
 
@@ -100,8 +130,8 @@ import CodiceLogo from '../assets/VECTOR.svg';
             </svg>
           </span>
           <div>
-            <p class="codice__benefit-title">Agente de Clientes</p>
-            <p class="codice__benefit-desc">Directorio e historial siempre al día.</p>
+            <p class="codice__benefit-title">{t.b[3][0]}</p>
+            <p class="codice__benefit-desc">{t.b[3][1]}</p>
           </div>
         </div>
 
@@ -114,7 +144,7 @@ import CodiceLogo from '../assets/VECTOR.svg';
         target="_blank"
         rel="noopener noreferrer"
       >
-        Conocer CodiceAgents
+        {t.cta}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="5" y1="12" x2="19" y2="12"/>
           <polyline points="12 5 19 12 12 19"/>

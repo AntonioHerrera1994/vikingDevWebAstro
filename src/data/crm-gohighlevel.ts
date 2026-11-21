@@ -1,18 +1,18 @@
 // src/data/crm-gohighlevel.ts
-// Contenido de /crm-gohighlevel/. Edita textos y precios aquí, no en los componentes.
+// Contenido de /crm-gohighlevel-tijuana/. Edita textos y precios aquí, no en los componentes.
 
 export const hlMeta = {
   title: 'GoHighLevel en Español: CRM para tu Negocio | VikingDev',
   description:
     'Implementamos y administramos HighLevel en español: pipeline, seguimiento automático, recordatorios y reseñas en Google. Suscripción incluida.',
-  url: 'https://vikingdevtj.com/crm-gohighlevel/',
+  url: 'https://vikingdevtj.com/crm-gohighlevel-tijuana/',
   image: 'https://vikingdevtj.com/og-image.jpg',
 };
 
 // Rutas de los otros pilares (enlaces puente)
 export const hlLinks = {
   web: '/paginas-web-tijuana/',
-  ads: '/publicidad-google-facebook-tijuana/',
+  ads: '/publicidad-google-meta-tijuana/',
 };
 
 export interface HlBridge {

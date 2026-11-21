@@ -2,7 +2,14 @@
 // Ilustración: búsqueda que se escribe sola y muestra tu anuncio arriba de los resultados.
 import '../../styles/web/camp-search-mock.css';
 
-const query = 'dentista en tijuana';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const t = en
+  ? { query: 'dentist in tijuana', sponsored: 'Sponsored', url: 'yourbusiness.com', title: 'Dentist in Tijuana · Book Your Appointment Today',
+      desc: 'Cleanings, orthodontics and implants. WhatsApp replies in minutes.', links: ['Services', 'Pricing', 'Location'], caption: 'Illustrative example of a search ad.' }
+  : { query: 'dentista en tijuana', sponsored: 'Patrocinado', url: 'tunegocio.com', title: 'Dentista en Tijuana · Agenda tu Cita Hoy',
+      desc: 'Limpieza, ortodoncia e implantes. Respuesta por WhatsApp en minutos.', links: ['Servicios', 'Precios', 'Ubicación'], caption: 'Ejemplo ilustrativo de un anuncio de búsqueda.' };
+const query = t.query;
 ---
 
 <figure class="camp-sm" data-camp-sm data-query={query}>
@@ -15,15 +22,15 @@ const query = 'dentista en tijuana';
 
     <div class="camp-sm__results" data-camp-sm-results>
       <div class="camp-sm__ad">
-        <span class="camp-sm__sponsored">Patrocinado</span>
+        <span class="camp-sm__sponsored">{t.sponsored}</span>
         <span class="camp-sm__site">
           <span class="camp-sm__favicon"></span>
-          tunegocio.com
+          {t.url}
         </span>
-        <strong class="camp-sm__title">Dentista en Tijuana · Agenda tu Cita Hoy</strong>
-        <span class="camp-sm__desc">Limpieza, ortodoncia e implantes. Respuesta por WhatsApp en minutos.</span>
+        <strong class="camp-sm__title">{t.title}</strong>
+        <span class="camp-sm__desc">{t.desc}</span>
         <span class="camp-sm__links">
-          <span>Servicios</span><span>Precios</span><span>Ubicación</span>
+          {t.links.map((l) => <span>{l}</span>)}
         </span>
       </div>
 
@@ -31,7 +38,7 @@ const query = 'dentista en tijuana';
       <div class="camp-sm__organic"><span></span><span></span><span class="is-short"></span></div>
     </div>
   </div>
-  <figcaption class="camp-sm__caption">Ejemplo ilustrativo de un anuncio de búsqueda.</figcaption>
+  <figcaption class="camp-sm__caption">{t.caption}</figcaption>
 </figure>
 
 <script>

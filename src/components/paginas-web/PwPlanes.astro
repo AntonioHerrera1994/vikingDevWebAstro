@@ -1,8 +1,12 @@
 ---
 import '../../styles/web/pw-planes.css';
-import { pwPlanes } from '../../data/paginas-web';
+import * as pwEs from '../../data/paginas-web';
+import * as pwEn from '../../data/en/paginas-web';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { pwPlanes } = en ? pwEn : pwEs;
 
-// Texto exacto del checkbox en el cotizador (data-label), para preseleccionarlo
+// Clave del checkbox en el cotizador (data-key, en español en ambos idiomas)
 const quoterLabel: Record<string, string> = {
   landing: 'Landing Page',
   'pagina-completa': 'Página Web Completa',
@@ -27,7 +31,7 @@ const link = '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path
           <span class="section-label">{plan.label}</span>
           <h2 class="section-title pw-plan__title" id={`${plan.id}-title`}>{plan.h2}</h2>
           <p class="pw-plan__lead">{plan.lead}</p>
-          <p class="pw-plan__ideal"><strong>Ideal para:</strong> {plan.ideal}</p>
+          <p class="pw-plan__ideal"><strong>{en ? 'Ideal for:' : 'Ideal para:'}</strong> {plan.ideal}</p>
 
           <p class="pw-bridge">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={link} />
@@ -37,7 +41,7 @@ const link = '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path
 
         <!-- Tarjeta de precio -->
         <div class:list={['pw-plan__card glass-panel', { 'pw-plan__card--highlight': plan.highlight }]} data-reveal>
-          {plan.highlight && <span class="pw-plan__badge">★ Más popular</span>}
+          {plan.highlight && <span class="pw-plan__badge">{en ? '★ Most popular' : '★ Más popular'}</span>}
 
           <div class="pw-plan__price-row">
             <span class="pw-plan__price">{plan.price}</span>
@@ -45,7 +49,7 @@ const link = '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path
           </div>
           <p class="pw-plan__delivery">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            Entrega en {plan.delivery}
+            {en ? 'Delivered in' : 'Entrega en'} {plan.delivery}
           </p>
 
           <ul class="pw-checklist pw-plan__features">

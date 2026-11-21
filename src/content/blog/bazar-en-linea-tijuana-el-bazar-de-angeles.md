@@ -67,4 +67,4 @@ El Bazar de Angeles pasó de depender de visitas en persona y publicaciones suel
 
 No todos los negocios necesitan pagos con tarjeta ni envíos a domicilio. Bazares, tiendas de barrio, emprendedores o negocios con entrega en local pueden vender en línea con un catálogo, pedidos por WhatsApp y recolección en tienda. En VikingDev lo diseñamos contigo desde Tijuana.
 
-Conoce nuestro servicio de [desarrollo de páginas web en Tijuana](/paginas-web-tijuana/), revisa el [caso de estudio de ASLO Auctions](/blog/plataforma-subastas-industriales-aslo) o calcula tu inversión en nuestro [cotizador](/#cotizador).
+Conoce nuestro servicio de [desarrollo de páginas web en Tijuana](/paginas-web-tijuana/), revisa el [caso de estudio de ASLO Auctions](/blog/aslo-auctions-plataforma-subastas) o calcula tu inversión en nuestro [cotizador](/#cotizador).

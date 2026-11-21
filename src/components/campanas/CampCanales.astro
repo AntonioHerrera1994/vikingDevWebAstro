@@ -1,6 +1,10 @@
 ---
 import '../../styles/web/camp-canales.css';
-import { adCanales as d } from '../../data/publicidad';
+import * as adEs from '../../data/publicidad';
+import * as adEn from '../../data/en/publicidad';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { adCanales: d } = en ? adEn : adEs;
 
 const check = '<polyline points="20 6 9 17 4 12"/>';
 const icons: Record<string, string> = {
@@ -30,7 +34,7 @@ const icons: Record<string, string> = {
           </div>
           <h3 class="camp-ch__title">{c.title}</h3>
           <p class="camp-ch__text">{c.text}</p>
-          <p class="camp-ch__best">Funciona muy bien para:</p>
+          <p class="camp-ch__best">{en ? 'Works great for:' : 'Funciona muy bien para:'}</p>
           <ul class="pw-checklist camp-ch__list">
             {c.best.map((b) => (
               <li>
@@ -40,7 +44,7 @@ const icons: Record<string, string> = {
             ))}
           </ul>
           <a class="camp-ch__more" href={c.href}>
-            Ver {c.title}
+            {en ? 'See' : 'Ver'} {c.title}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </article>

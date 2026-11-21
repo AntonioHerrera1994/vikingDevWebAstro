@@ -2,7 +2,7 @@
 
 export interface Project {
   id: string;
-  image: string;          // URL absoluta (necesaria para la API)
+  image: string;          // ruta local (/assets/...) o URL absoluta; la API la vuelve absoluta
   imageAlt: string;
   category: string;       // 'Desarrollo Web', 'Branding & Web', etc.
   filterCategory: string; // en minúsculas, sin acentos: 'salud', 'bienes-raices'...
@@ -36,7 +36,7 @@ export const vikingProjects: Project[] = [
 
     {
     id: 'asm',
-    image: `/assets/proyectos/aslo.webp`,
+    image: '/assets/proyectos/capturas/aslo-auctions.webp',
     imageAlt: 'ASLO Auctions - Sitio web de subastas en línea',
     category: 'Desarrollo Web',
     filterCategory: 'industrial',
@@ -48,7 +48,7 @@ export const vikingProjects: Project[] = [
 
     {
     id: 'asm',
-    image: `/assets/proyectos/paqrojas.webp`,
+    image: '/assets/proyectos/capturas/paqueteria-rojas.webp',
     imageAlt: 'Sitio web de Paquetería Rojas, empresa de transporte y logística',
     category: 'Desarrollo Web',
     filterCategory: 'transporte',
@@ -59,7 +59,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'asm',
-    image: `${IMG}/asm.webp`,
+    image: '/assets/proyectos/capturas/asm-360.webp',
     imageAlt: 'Sitio web de ASM 360',
     category: 'Desarrollo Web',
     filterCategory: 'otro',
@@ -70,7 +70,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'amigo-pro',
-    image: `${IMG}/amigopro.webp`,
+    image: '/assets/proyectos/capturas/amigo-pro.webp',
     imageAlt: 'Sitio web de Amig@ Pro, directorio de profesionales',
     category: 'Desarrollo Web',
     filterCategory: 'tecnologia',
@@ -80,7 +80,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'zactech',
-    image: `${IMG}/zactech.webp`,
+    image: '/assets/proyectos/capturas/zac-tech-semi.webp',
     imageAlt: 'Sitio web de Zac Tech Semi, laboratorio de semiconductores',
     category: 'Desarrollo Web',
     filterCategory: 'tecnologia',
@@ -90,7 +90,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'perezgrovas',
-    image: `${IMG}/perezgrovas.webp`,
+    image: '/assets/proyectos/capturas/perezgrovas.webp',
     imageAlt: 'Sitio web de Perezgrovas, agencia aduanal',
     category: 'Desarrollo Web',
     filterCategory: 'transporte',
@@ -110,7 +110,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'itest',
-    image: `${IMG}/itest.webp`,
+    image: '/assets/proyectos/capturas/itest.webp',
     imageAlt: 'Sitio web de ITest, pruebas de estrés y Latch-up',
     category: 'Desarrollo Web',
     filterCategory: 'tecnologia',
@@ -120,7 +120,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'excess',
-    image: `${IMG}/prime.webp`,
+    image: '/assets/proyectos/capturas/prime-excess-management.webp',
     imageAlt: 'Sitio web de Prime Excess Management',
     category: 'Desarrollo Web',
     filterCategory: 'industrial',
@@ -130,7 +130,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'favlash',
-    image: `${IMG}/favlashnuevo.png`,
+    image: '/assets/proyectos/capturas/favlash.webp',
     imageAlt: 'Sitio web de Favlash, estudio de pestañas en Tijuana',
     category: 'Desarrollo Web',
     filterCategory: 'belleza',
@@ -140,7 +140,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'techmeolgroup',
-    image: `${IMG}/techmeol.webp`,
+    image: '/assets/proyectos/capturas/tech-meol-group.webp',
     imageAlt: 'Sitio web de Tech Meol Group, empresa de tecnología',
     category: 'Desarrollo Web',
     filterCategory: 'tecnologia',
@@ -150,7 +150,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'drayunuen',
-    image: `${IMG}/yunuen.webp`,
+    image: '/assets/proyectos/capturas/gynehealth-aesthetic-medicine.webp',
     imageAlt: 'Sitio web de Gynehealth & Aesthetic Medicine, Dra. Partida',
     category: 'Desarrollo Web',
     filterCategory: 'salud',
@@ -160,7 +160,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'altive',
-    image: `${IMG}/altiveweb.webp`,
+    image: '/assets/proyectos/capturas/altive-realty.webp',
     imageAlt: 'Sitio web de Altive Realty, bienes raíces',
     category: 'Desarrollo Web',
     filterCategory: 'bienes-raices',
@@ -170,7 +170,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'velora',
-    image: `${IMG}/velora.webp`,
+    image: '/assets/proyectos/capturas/velora-cargo.webp',
     imageAlt: 'Sitio web de Velora Cargo, transporte y carga',
     category: 'Desarrollo Web',
     filterCategory: 'transporte',
@@ -200,7 +200,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'gruascervantes',
-    image: `${IMG}/9.png`,
+    image: '/assets/proyectos/capturas/gruas-cervantes.webp',
     imageAlt: 'Sitio web de Grúas Cervantes en Tijuana',
     category: 'Desarrollo Web',
     filterCategory: 'transporte',
@@ -210,7 +210,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'clidpay',
-    image: `${IMG}/16.png`,
+    image: '/assets/proyectos/capturas/clidpay.webp',
     imageAlt: 'Sitio web de ClidPay, plataforma fintech',
     category: 'Desarrollo Web',
     filterCategory: 'tecnologia',
@@ -220,7 +220,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'mudanzashermosillo',
-    image: `${IMG}/10.png`,
+    image: '/assets/proyectos/capturas/mudanzas-hermosillo.webp',
     imageAlt: 'Sitio web de Mudanzas Hermosillo',
     category: 'Desarrollo Web',
     filterCategory: 'transporte',
@@ -230,7 +230,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'gynandmed',
-    image: `${IMG}/19.png`,
+    image: '/assets/proyectos/capturas/gyn-and-med.webp',
     imageAlt: 'Sitio web de Gyn and Med, sector médico',
     category: 'Desarrollo Web',
     filterCategory: 'salud',
@@ -240,7 +240,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'madeiras',
-    image: `${IMG}/11.png`,
+    image: '/assets/proyectos/capturas/madeiras-collection.webp',
     imageAlt: 'Tienda en línea de Madeiras Collection, diseño e interiorismo',
     category: 'Desarrollo Web',
     filterCategory: 'otro',
@@ -250,7 +250,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'holisticcancer',
-    image: `${IMG}/holistic.png`,
+    image: '/assets/proyectos/capturas/holistic-cancer-coach.webp',
     imageAlt: 'Sitio web de Holistic Cancer Coach, bienestar oncológico',
     category: 'Desarrollo Web',
     filterCategory: 'salud',
@@ -260,7 +260,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'ricetta',
-    image: `${IMG}/radio.webp`, // verificar: ¿nombre intercambiado con radiología?
+    image: '/assets/proyectos/capturas/ricetta-restaurant.webp',
     imageAlt: 'Sitio web de Ricetta Restaurant Consulting',
     category: 'Desarrollo Web',
     filterCategory: 'restaurante',
@@ -270,7 +270,7 @@ export const vikingProjects: Project[] = [
   },
   {
     id: 'danyaargote',
-    image: `${IMG}/3.png`,
+    image: '/assets/proyectos/capturas/danya-argote.webp',
     imageAlt: 'Sitio web de Danya Argote, terapia y acompañamiento emocional',
     category: 'Desarrollo Web',
     filterCategory: 'salud',
@@ -283,7 +283,7 @@ export const vikingProjects: Project[] = [
 export const snitchProjects: Project[] = [
   {
     id: 'snitchagency',
-    image: `${IMG}/17.png`,
+    image: '/assets/proyectos/capturas/snitch-agency.webp',
     imageAlt: 'Sitio web de Snitch Agency, agencia de branding',
     category: 'Branding & Web',
     filterCategory: 'otro',
@@ -293,7 +293,7 @@ export const snitchProjects: Project[] = [
   },
   {
     id: 'bajabox',
-    image: `${IMG}/18.png`,
+    image: '/assets/proyectos/capturas/baja-box.webp',
     imageAlt: 'Sitio web de BajaBox, empresa de empaques',
     category: 'Desarrollo Web',
     filterCategory: 'industrial',
@@ -303,7 +303,7 @@ export const snitchProjects: Project[] = [
   },
   {
     id: 'perioclinic',
-    image: `${IMG}/perioclinic.png`,
+    image: '/assets/proyectos/capturas/perioclinic.webp',
     imageAlt: 'Sitio web de Perioclinic, clínica dental',
     category: 'Desarrollo Web',
     filterCategory: 'salud',
@@ -323,7 +323,7 @@ export const snitchProjects: Project[] = [
   },
   {
     id: 'rms',
-    image: `${IMG}/rms.webp`,
+    image: '/assets/proyectos/capturas/rms.webp',
     imageAlt: 'Sitio web de RMS, servicios de certificación',
     category: 'Desarrollo Web',
     filterCategory: 'industrial',
@@ -343,7 +343,7 @@ export const snitchProjects: Project[] = [
   },
   {
     id: 'chicafinanzas',
-    image: `${IMG}/chicaf.webp`,
+    image: '/assets/proyectos/capturas/la-chica-finanzas.webp',
     imageAlt: 'Sitio web de La Chica Finanzas, coaching financiero',
     category: 'Desarrollo Web',
     filterCategory: 'educacion',
@@ -353,7 +353,7 @@ export const snitchProjects: Project[] = [
   },
   {
     id: 'amt',
-    image: `${IMG}/amt.png`,
+    image: '/assets/proyectos/capturas/amt.webp',
     imageAlt: 'Sitio web de Alliance MedTech, manufactura médica',
     category: 'Desarrollo Web',
     filterCategory: 'industrial',
@@ -363,7 +363,7 @@ export const snitchProjects: Project[] = [
   },
   {
     id: 'radiologia',
-    image: `${IMG}/ricceta.webp`, // verificar: ¿nombre intercambiado con Ricetta?
+    image: '/assets/proyectos/capturas/radiologia-vascular-intervencionista.webp',
     imageAlt: 'Sitio web de Radiología Vascular Intervencionista en Tijuana',
     category: 'Desarrollo Web',
     filterCategory: 'salud',
@@ -373,7 +373,7 @@ export const snitchProjects: Project[] = [
   },
   {
     id: 'integra',
-    image: `${IMG}/14.png`,
+    image: '/assets/proyectos/capturas/integra.webp',
     imageAlt: 'Sitio web de Integra TJ, contabilidad y asesoría financiera',
     category: 'Desarrollo Web',
     filterCategory: 'otro',
@@ -383,7 +383,7 @@ export const snitchProjects: Project[] = [
   },
   {
     id: 'ppsolutions',
-    image: `${IMG}/15.png`,
+    image: '/assets/proyectos/capturas/pp-solutions.webp',
     imageAlt: 'Sitio web de P&P Solutions, mantenimiento e ingeniería',
     category: 'Desarrollo Web',
     filterCategory: 'industrial',

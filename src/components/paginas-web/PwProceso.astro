@@ -1,7 +1,11 @@
 ---
 // Línea de tiempo reutilizable. Sin props usa el proceso de páginas web.
 import '../../styles/web/pw-proceso.css';
-import { pwProceso } from '../../data/paginas-web';
+import * as pwEs from '../../data/paginas-web';
+import * as pwEn from '../../data/en/paginas-web';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { pwProceso } = en ? pwEn : pwEs;
 
 interface Props {
   label?: string;
@@ -12,7 +16,7 @@ interface Props {
     note: string;
   };
 }
-const { label = 'Proceso', data = pwProceso } = Astro.props;
+const { label = en ? 'Process' : 'Proceso', data = pwProceso } = Astro.props;
 ---
 
 <section class="pw-process section" id="proceso" aria-labelledby="pw-process-title" data-pw-process>

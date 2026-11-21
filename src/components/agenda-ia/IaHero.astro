@@ -1,6 +1,13 @@
 ---
 import '../../styles/web/ia-hero.css';
-import { iaHero } from '../../data/agenda-ia';
+import * as iaEs from '../../data/agenda-ia';
+import * as iaEn from '../../data/en/agenda-ia';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { iaHero } = en ? iaEn : iaEs;
+const t = en
+  ? { crumbs: 'Breadcrumb', home: 'Home', homeHref: '/en/', page: 'AI Scheduling Agent', facts: 'Key facts', cta1: 'Try it right here', cta2: 'See plans' }
+  : { crumbs: 'Migas de pan', home: 'Inicio', homeHref: '/', page: 'Agenda con IA', facts: 'Datos clave', cta1: 'Pruébala aquí mismo', cta2: 'Ver planes' };
 ---
 
 <section class="ia-hero ia-dark" aria-labelledby="ia-hero-title">
@@ -8,10 +15,10 @@ import { iaHero } from '../../data/agenda-ia';
 
     <!-- ── Copy ─────────────────────────────────────────── -->
     <div class="ia-hero__copy">
-      <nav class="ia-hero__crumbs" aria-label="Migas de pan">
-        <a href="/">Inicio</a>
+      <nav class="ia-hero__crumbs" aria-label={t.crumbs}>
+        <a href={t.homeHref}>{t.home}</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">Agenda con IA</span>
+        <span aria-current="page">{t.page}</span>
       </nav>
 
       <span class="ia-hero__kicker">
@@ -26,19 +33,19 @@ import { iaHero } from '../../data/agenda-ia';
 
       <p class="ia-hero__intro">{iaHero.intro}</p>
 
-      <ul class="ia-hero__chips" aria-label="Datos clave">
+      <ul class="ia-hero__chips" aria-label={t.facts}>
         {iaHero.chips.map((chip) => <li class="ia-hero__chip">{chip}</li>)}
       </ul>
 
       <div class="ia-hero__actions">
-        <a href="#demo" class="btn btn--primary">Pruébala aquí mismo</a>
-        <a href="#planes" class="btn ia-hero__ghost">Ver planes</a>
+        <a href="#demo" class="btn btn--primary">{t.cta1}</a>
+        <a href="#planes" class="btn ia-hero__ghost">{t.cta2}</a>
       </div>
     </div>
 
     <!-- ── Visual: conversación con el agente (decorativa) ── -->
     <div class="ia-hero__visual" aria-hidden="true" data-ia-hero-visual>
-      <div class="ia-hero__window">
+      <div class="ia-hero__window" lang={en ? 'es' : undefined}>
         <div class="ia-hero__bar">
           <span class="ia-hero__dot"></span>
           <strong>Tu agente</strong>

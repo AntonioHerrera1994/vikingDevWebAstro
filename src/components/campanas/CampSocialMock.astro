@@ -2,6 +2,11 @@
 // Ilustración: el mismo anuncio en Feed, Stories y Reels (rota solo; también se puede elegir).
 import '../../styles/web/camp-social-mock.css';
 
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const t = en
+  ? { group: 'Sample ad format', biz: 'Your business', ad: 'Sponsored', week: 'this week', caption: 'Book your appointment in Tijuana and get seen the same day.', cta: 'Send a WhatsApp message', note: 'Illustrative example of the same ad in three formats.' }
+  : { group: 'Formato de anuncio de ejemplo', biz: 'Tu negocio', ad: 'Publicidad', week: 'esta semana', caption: 'Agenda tu cita en Tijuana y recibe atención el mismo día.', cta: 'Enviar mensaje por WhatsApp', note: 'Ejemplo ilustrativo del mismo anuncio en tres formatos.' };
 const formats = [
   { id: 'feed', label: 'Feed' },
   { id: 'stories', label: 'Stories' },
@@ -10,7 +15,7 @@ const formats = [
 ---
 
 <figure class="camp-so" data-camp-so data-format="feed">
-  <div class="camp-so__switch" role="group" aria-label="Formato de anuncio de ejemplo">
+  <div class="camp-so__switch" role="group" aria-label={t.group}>
     {formats.map((f, i) => (
       <button type="button" class="camp-so__opt" data-so-set={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
     ))}
@@ -24,8 +29,8 @@ const formats = [
       <div class="camp-so__head">
         <span class="camp-so__avatar"></span>
         <span class="camp-so__who">
-          <strong>Tu negocio</strong>
-          <small>Publicidad</small>
+          <strong>{t.biz}</strong>
+          <small>{t.ad}</small>
         </span>
       </div>
 
@@ -35,14 +40,14 @@ const formats = [
         </span>
         <span class="camp-so__promo">
           <strong>-20%</strong>
-          <small>esta semana</small>
+          <small>{t.week}</small>
         </span>
       </div>
 
-      <p class="camp-so__caption-text">Agenda tu cita en Tijuana y recibe atención el mismo día.</p>
+      <p class="camp-so__caption-text">{t.caption}</p>
 
       <div class="camp-so__cta">
-        <span>Enviar mensaje por WhatsApp</span>
+        <span>{t.cta}</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
 
@@ -51,7 +56,7 @@ const formats = [
     </div>
   </div>
 
-  <figcaption class="camp-so__note">Ejemplo ilustrativo del mismo anuncio en tres formatos.</figcaption>
+  <figcaption class="camp-so__note">{t.note}</figcaption>
 </figure>
 
 <script>

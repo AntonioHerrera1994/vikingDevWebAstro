@@ -1,35 +1,39 @@
 ---
 import '../styles/navbar.css'
 import ImageLogo from '../assets/vikingdev-logo.webp';
+import { getLang, r, alternatePath, routes } from '../i18n';
+
+const lang = getLang(Astro.url);
+const en = lang === 'en';
 
 // Páginas de servicio del dropdown (edita aquí para agregar más)
 const services = [
   {
-    href: '/paginas-web-tijuana/',
-    title: 'Páginas web',
-    desc: 'Landing pages, sitios completos y tiendas en línea',
-    price: 'Desde $6,000',
+    href: r('web', lang),
+    title: en ? 'Websites' : 'Páginas web',
+    desc: en ? 'Landing pages, full websites and online stores' : 'Landing pages, sitios completos y tiendas en línea',
+    price: en ? 'From $6,000 MXN' : 'Desde $6,000',
     icon: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/>',
   },
   {
-    href: '/publicidad-google-meta-tijuana/',
-    title: 'Google y Meta Ads',
-    desc: 'Campañas en Google, Facebook e Instagram',
-    price: 'Desde $1,500/mes',
+    href: r('ads', lang),
+    title: en ? 'Google & Meta Ads' : 'Google y Meta Ads',
+    desc: en ? 'Campaigns on Google, Facebook and Instagram' : 'Campañas en Google, Facebook e Instagram',
+    price: en ? 'From $1,500 MXN/mo' : 'Desde $1,500/mes',
     icon: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
   },
   {
-    href: '/crm-gohighlevel-tijuana/',
-    title: 'CRM GoHighLevel',
-    desc: 'Seguimiento automático, WhatsApp y reseñas',
-    price: '$2,500/mes',
+    href: r('crm', lang),
+    title: en ? 'GoHighLevel CRM' : 'CRM GoHighLevel',
+    desc: en ? 'Automated follow-up, WhatsApp and reviews' : 'Seguimiento automático, WhatsApp y reseñas',
+    price: en ? '$2,500 MXN/mo' : '$2,500/mes',
     icon: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="M19 4.5 21 6.5M5 4.5 3 6.5"/>',
   },
   {
-    href: '/agenda-con-ia/',
-    title: 'Agenda con IA',
-    desc: 'Agenda, cobros y finanzas hablando con un agente',
-    price: 'Desde $899/mes',
+    href: r('ia', lang),
+    title: en ? 'AI Scheduling Agent' : 'Agenda con IA',
+    desc: en ? 'Bookings, payments and finances by talking to an agent' : 'Agenda, cobros y finanzas hablando con un agente',
+    price: en ? 'From $899 MXN/mo' : 'Desde $899/mes',
     icon: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
   },
 ];
@@ -39,36 +43,57 @@ const productos = [
   {
     href: 'https://codiceagents.com/',
     title: 'CodiceAgents',
-    desc: 'Agenda, cobros y finanzas hablando con un agente',
+    desc: en ? 'Bookings, payments and finances by talking to an agent' : 'Agenda, cobros y finanzas hablando con un agente',
     icon: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/>',
   },
   {
     href: 'https://asloauctions.com/',
     title: 'ASLO Auctions',
-    desc: 'Subastas en línea con tecnología de vanguardia',
+    desc: en ? 'Online auctions powered by cutting-edge technology' : 'Subastas en línea con tecnología de vanguardia',
     icon: '<path d="m14 13-7.5 7.5a2.1 2.1 0 0 1-3-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/>',
   },
 ];
+
+const t = en
+  ? {
+      navLabel: 'Main navigation', logoLabel: 'VikingDev — Go to home', logoAlt: 'VikingDev, digital marketing agency in Tijuana',
+      services: 'Services', allServices: 'See all services', quote: 'Free quote', projects: 'Projects', quoter: 'Quote',
+      packages: 'Packages', products: 'Products', cta: 'Free Quote', openMenu: 'Open navigation menu', mobileMenu: 'Mobile menu',
+      mobileCta: 'Get Your Free Project Quote →',
+    }
+  : {
+      navLabel: 'Navegación principal', logoLabel: 'VikingDev — Ir al inicio', logoAlt: 'VikingDev, agencia de marketing digital en Tijuana',
+      services: 'Servicios', allServices: 'Ver todos los servicios', quote: 'Cotiza gratis', projects: 'Proyectos', quoter: 'Cotizador',
+      packages: 'Paquetes', products: 'Productos', cta: 'Cotiza Gratis', openMenu: 'Abrir menú de navegación', mobileMenu: 'Menú móvil',
+      mobileCta: 'Cotiza Tu Proyecto Gratis →',
+    };
 
 const externalIcon = '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>';
 
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const onService = services.some((s) => s.href === path);
 
-const pagesWithQuoter = ['/', ...services.map((s) => s.href)];
-const quoterHref = pagesWithQuoter.includes(path) ? '#cotizador' : '/#cotizador';
+const home = routes.home[lang];
+const pagesWithQuoter = [home, ...services.map((s) => s.href)];
+const quoterHref = pagesWithQuoter.includes(path) ? '#cotizador' : `${home}#cotizador`;
+
+// Selector de idioma: lleva a la misma página en el otro idioma (o a su home)
+const langLinks = [
+  { code: 'es', label: 'ES', name: 'Español', href: alternatePath(path, 'es') },
+  { code: 'en', label: 'EN', name: 'English', href: alternatePath(path, 'en') },
+];
 ---
 
-<nav id="main-nav" class="nav" aria-label="Navegación principal">
+<nav id="main-nav" class="nav" aria-label={t.navLabel}>
   <div class="container nav__inner">
 
     <!-- Logo -->
-    <a href="/" class="nav__logo" aria-label="VikingDev — Ir al inicio">
+    <a href={home} class="nav__logo" aria-label={t.logoLabel}>
       <img
         src={ImageLogo.src}
         width="150"
         height={Math.round((ImageLogo.height / ImageLogo.width) * 150)}
-        alt="VikingDev, agencia de marketing digital en Tijuana"
+        alt={t.logoAlt}
       />
     </a>
 
@@ -84,7 +109,7 @@ const quoterHref = pagesWithQuoter.includes(path) ? '#cotizador' : '/#cotizador'
           aria-controls="nav-dd-servicios"
           data-nav-dd-trigger
         >
-          Servicios
+          {t.services}
           <svg class="nav__dd-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
@@ -113,19 +138,19 @@ const quoterHref = pagesWithQuoter.includes(path) ? '#cotizador' : '/#cotizador'
           </ul>
 
           <div class="nav__dd-foot">
-            <a href="/#servicios" class="nav__dd-all">Ver todos los servicios</a>
+            <a href={`${home}#servicios`} class="nav__dd-all">{t.allServices}</a>
             <a href={quoterHref} class="nav__dd-quote">
-              Cotiza gratis
+              {t.quote}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
           </div>
         </div>
       </li>
 
-      <li><a href="/#proyectos" class="nav__link">Proyectos</a></li>
-      <li><a href={quoterHref} class="nav__link">Cotizador</a></li>
-      <li><a href="/#paquetes" class="nav__link">Paquetes</a></li>
-      <li><a href="/blog" class="nav__link">Blog</a></li>
+      <li><a href={`${home}#proyectos`} class="nav__link">{t.projects}</a></li>
+      <li><a href={quoterHref} class="nav__link">{t.quoter}</a></li>
+      <li><a href={`${home}#paquetes`} class="nav__link">{t.packages}</a></li>
+      <li><a href={r('blog', lang)} class="nav__link">Blog</a></li>
 
       <!-- Productos (dropdown) — alineado a la derecha para no salirse de la pantalla -->
       <li class="nav__dd nav__dd--right" data-nav-dd>
@@ -136,7 +161,7 @@ const quoterHref = pagesWithQuoter.includes(path) ? '#cotizador' : '/#cotizador'
           aria-controls="nav-dd-productos"
           data-nav-dd-trigger
         >
-          Productos
+          {t.products}
           <svg class="nav__dd-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
@@ -166,16 +191,30 @@ const quoterHref = pagesWithQuoter.includes(path) ? '#cotizador' : '/#cotizador'
 
     </ul>
 
+    <!-- Selector de idioma -->
+    <div class="nav__lang" role="group" aria-label={en ? 'Language' : 'Idioma'}>
+      {langLinks.map((l) => (
+        <a
+          href={l.href}
+          class:list={['nav__lang-link', { 'is-active': l.code === lang }]}
+          hreflang={l.code}
+          lang={l.code}
+          aria-label={l.name}
+          aria-current={l.code === lang ? 'true' : undefined}
+        >{l.label}</a>
+      ))}
+    </div>
+
     <!-- CTA desktop -->
     <a href={quoterHref} class="btn btn--dark nav__cta">
-      Cotiza Gratis
+      {t.cta}
     </a>
 
     <!-- Hamburger mobile -->
     <button
       id="nav-hamburger"
       class="nav__hamburger"
-      aria-label="Abrir menú de navegación"
+      aria-label={t.openMenu}
       aria-expanded="false"
       aria-controls="mobile-menu"
       type="button"
@@ -193,7 +232,7 @@ const quoterHref = pagesWithQuoter.includes(path) ? '#cotizador' : '/#cotizador'
     class="nav__mobile"
     role="dialog"
     aria-modal="true"
-    aria-label="Menú móvil"
+    aria-label={t.mobileMenu}
     aria-hidden="true"
   >
     <ul class="nav__mobile-list" role="list">
@@ -207,7 +246,7 @@ const quoterHref = pagesWithQuoter.includes(path) ? '#cotizador' : '/#cotizador'
           aria-controls="nav-acc-servicios"
           data-nav-acc-trigger
         >
-          Servicios
+          {t.services}
           <svg class="nav__dd-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
@@ -227,15 +266,15 @@ const quoterHref = pagesWithQuoter.includes(path) ? '#cotizador' : '/#cotizador'
                 </a>
               </li>
             ))}
-            <li><a href="/#servicios" class="nav__mobile-sublink nav__mobile-sublink--all">Ver todos los servicios</a></li>
+            <li><a href={`${home}#servicios`} class="nav__mobile-sublink nav__mobile-sublink--all">{t.allServices}</a></li>
           </ul>
         </div>
       </li>
 
-      <li><a href="/#proyectos" class="nav__mobile-link">Proyectos</a></li>
-      <li><a href={quoterHref} class="nav__mobile-link">Cotizador</a></li>
-      <li><a href="/#paquetes" class="nav__mobile-link">Paquetes</a></li>
-      <li><a href="/blog" class="nav__mobile-link">Blog</a></li>
+      <li><a href={`${home}#proyectos`} class="nav__mobile-link">{t.projects}</a></li>
+      <li><a href={quoterHref} class="nav__mobile-link">{t.quoter}</a></li>
+      <li><a href={`${home}#paquetes`} class="nav__mobile-link">{t.packages}</a></li>
+      <li><a href={r('blog', lang)} class="nav__mobile-link">Blog</a></li>
 
       <!-- Productos (acordeón) -->
       <li class="nav__mobile-acc" data-nav-acc>
@@ -246,7 +285,7 @@ const quoterHref = pagesWithQuoter.includes(path) ? '#cotizador' : '/#cotizador'
           aria-controls="nav-acc-productos"
           data-nav-acc-trigger
         >
-          Productos
+          {t.products}
           <svg class="nav__dd-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
@@ -270,8 +309,19 @@ const quoterHref = pagesWithQuoter.includes(path) ? '#cotizador' : '/#cotizador'
         </div>
       </li>
     </ul>
+    <div class="nav__lang nav__lang--mobile" role="group" aria-label={en ? 'Language' : 'Idioma'}>
+      {langLinks.map((l) => (
+        <a
+          href={l.href}
+          class:list={['nav__lang-link', { 'is-active': l.code === lang }]}
+          hreflang={l.code}
+          lang={l.code}
+          aria-current={l.code === lang ? 'true' : undefined}
+        >{l.name}</a>
+      ))}
+    </div>
     <a href={quoterHref} class="btn btn--primary nav__mobile-cta">
-      Cotiza Tu Proyecto Gratis →
+      {t.mobileCta}
     </a>
   </div>
 </nav>

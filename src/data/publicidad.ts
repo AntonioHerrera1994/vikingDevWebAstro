@@ -1,17 +1,17 @@
 // src/data/publicidad.ts
-// Contenido de /publicidad-google-facebook-tijuana/. Edita textos y precios aquí, no en los componentes.
+// Contenido de /publicidad-google-meta-tijuana/. Edita textos y precios aquí, no en los componentes.
 
 export const adMeta = {
   title: 'Publicidad en Google y Facebook en Tijuana | VikingDev',
   description:
     'Campañas de Google Ads y Meta Ads en Facebook e Instagram para negocios en Tijuana. Reporte y reunión mensual. Desde $1,500 MXN + IVA al mes.',
-  url: 'https://vikingdevtj.com/publicidad-google-facebook-tijuana/',
+  url: 'https://vikingdevtj.com/publicidad-google-meta-tijuana/',
   image: 'https://vikingdevtj.com/og-image.jpg',
 };
 
 export const adLinks = {
   web: '/paginas-web-tijuana/',
-  crm: '/crm-gohighlevel/',
+  crm: '/crm-gohighlevel-tijuana/',
 };
 
 // data-label exacto de cada checkbox del cotizador

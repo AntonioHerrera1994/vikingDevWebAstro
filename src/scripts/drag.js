@@ -64,7 +64,7 @@
       for (var i = 0; i < pages; i++) {
         var btn = document.createElement('button');
         btn.className = 'portfolio__dot' + (i === currentIndex ? ' is-active' : '');
-        btn.setAttribute('aria-label', 'Ir al proyecto ' + (i + 1));
+        btn.setAttribute('aria-label', (document.documentElement.lang === 'en' ? 'Go to project ' : 'Ir al proyecto ') + (i + 1));
         btn.setAttribute('type', 'button');
         btn.dataset.index = i;
         btn.addEventListener('click', onDotClick);

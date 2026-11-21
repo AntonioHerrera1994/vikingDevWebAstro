@@ -548,3 +548,60 @@ width: 110px;
 .nav__dd-item:hover .nav__dd-ext {
   opacity: 1;
 }
+/* ═══════════════════════════════════════════════════════════
+   Selector de idioma (ES / EN)
+   ═══════════════════════════════════════════════════════════ */
+.nav__lang {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-on-surface-variant) 8%, transparent);
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .nav__lang:not(.nav__lang--mobile) {
+    display: inline-flex;
+  }
+}
+
+.nav__lang-link {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 6px 9px;
+  border-radius: var(--radius-full);
+  color: var(--color-on-surface-variant);
+  text-decoration: none;
+  transition: background var(--transition-base), color var(--transition-base);
+}
+
+.nav__lang-link:hover {
+  color: var(--color-primary);
+}
+
+.nav__lang-link.is-active {
+  background: var(--color-secondary);
+  color: #fff;
+}
+
+.nav__lang-link:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* Versión dentro del menú móvil */
+.nav__lang--mobile {
+  display: flex;
+  width: fit-content;
+  margin: var(--space-md) auto 0;
+}
+
+.nav__lang--mobile .nav__lang-link {
+  font-size: 14px;
+  padding: 8px 16px;
+}

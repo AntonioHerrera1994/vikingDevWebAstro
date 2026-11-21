@@ -1,7 +1,11 @@
 ---
 import '../styles/paquetes.css'
+import { getLang } from '../i18n';
+import { enWebPlans, enAdsPlans, enCrmPlan } from '../data/en/home';
 
-const webPlans = [
+const en = getLang(Astro.url) === 'en';
+
+const webPlansEs = [
   {
     id: 'landing',
     label: 'Landing Page',
@@ -101,7 +105,7 @@ desc: 'Ideal para tiendas, marcas de producto y emprendedores que quieren vender
   
 ];
 
-const adsPlans = [
+const adsPlansEs = [
   {
     id: 'meta',
     label: 'Meta Ads',
@@ -169,7 +173,7 @@ desc: 'Gestión de campañas en Facebook e Instagram.',
   },
 ];
 
-const crmPlan = {
+const crmPlanEs = {
   price: '$2,500',
   currency: 'MXN + IVA',
   period: '/ mes',
@@ -191,41 +195,60 @@ note: 'El precio ya incluye la suscripción mensual de GoHighLevel, sin costos a
     'Reportes de rendimiento mensuales',
   ],
 };
+
+const webPlans = en ? enWebPlans : webPlansEs;
+const adsPlans = en ? enAdsPlans : adsPlansEs;
+const crmPlan = en ? enCrmPlan : crmPlanEs;
+
+const t = en
+  ? {
+      label: 'Packages & Pricing', title: 'Website and digital marketing pricing in Tijuana',
+      subtitle: 'Website packages, Google and Meta Ads campaigns, and GoHighLevel CRM. Clear pricing, no fine print.',
+      navLabel: 'Package navigation', web: 'Websites', webTitle: 'Websites',
+      popular: '★ Most popular', saveMore: '★ Best value', hire: 'Get', hireCrm: 'Get HighLevel CRM',
+      special: 'Special or custom project?', talk: 'Let’s talk →',
+    }
+  : {
+      label: 'Paquetes y Precios', title: 'Precios de páginas web y marketing digital en Tijuana',
+      subtitle: 'Paquetes de páginas web, campañas de Google y Meta Ads, y CRM con\n    GoHighLevel. Precios claros, sin letras chiquitas.',
+      navLabel: 'Navegación de paquetes', web: 'Páginas web', webTitle: 'Páginas Web',
+      popular: '★ Más popular', saveMore: '★ Ahorra más', hire: 'Contratar', hireCrm: 'Contratar CRM HighLevel',
+      special: '¿Proyecto especial o a medida?', talk: 'Hablemos →',
+    };
 ---
 
 <section class="pricing section" id="paquetes" aria-labelledby="pricing-title">
   <div class="container">
 
     <header class="pricing__header">
-      <span class="section-label">Paquetes y Precios</span>
+      <span class="section-label">{t.label}</span>
       <h2 class="section-title" id="pricing-title">
-       Precios de páginas web y marketing digital en Tijuana
+       {t.title}
       </h2>
       <p class="section-subtitle pricing__subtitle">
-        Paquetes de páginas web, campañas de Google y Meta Ads, y CRM con
-    GoHighLevel. Precios claros, sin letras chiquitas.
+        {t.subtitle}
       </p>
     </header>
 
-    <nav class="pricing__quicknav" aria-label="Navegación de paquetes">
+    <nav class="pricing__quicknav" aria-label={t.navLabel}>
       <button class="pricing__quicknav-btn is-active" data-target="paquetes-web" type="button">
-        Páginas web
+        {t.web}
       </button>
       <button class="pricing__quicknav-btn" data-target="paquetes-ads" type="button">
         Google & Meta Ads
       </button>
       <button class="pricing__quicknav-btn" data-target="paquetes-crm" type="button">
-        CRM GoHighLevel
+        {en ? 'GoHighLevel CRM' : 'CRM GoHighLevel'}
       </button>
     </nav>
 
     <!-- ══ Tabla 1: Desarrollo Web (ahora con 5 cards) ══════════ -->
     <div class="pricing__block" id="paquetes-web">
-      <h3 class="pricing__block-title">Páginas Web</h3>
+      <h3 class="pricing__block-title">{t.webTitle}</h3>
       <div class="pricing__grid pricing__grid--5col">
         {webPlans.map((plan) => (
           <div class={`pricing__bar${plan.highlight ? ' pricing__bar--highlight' : ''}${plan.id === 'ikari-lite' ? ' pricing__bar--addon' : ''}`}>
-            {plan.highlight && <span class="pricing__bar-badge">★ Más popular</span>}
+            {plan.highlight && <span class="pricing__bar-badge">{t.popular}</span>}
             <span class="pricing__bar-tag">{plan.tag}</span>
             <h4 class="pricing__bar-label">{plan.label}</h4>
             <p class="pricing__bar-desc">{plan.desc}</p>
@@ -254,7 +277,7 @@ note: 'El precio ya incluye la suscripción mensual de GoHighLevel, sin costos a
               class={`pricing__bar-cta${plan.highlight ? ' pricing__bar-cta--highlight' : ''}`}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Contratar ${plan.label}`}
+              aria-label={`${t.hire} ${plan.label}`}
             >
               {plan.cta}
             </a>
@@ -269,7 +292,7 @@ note: 'El precio ya incluye la suscripción mensual de GoHighLevel, sin costos a
       <div class="pricing__grid">
         {adsPlans.map((plan) => (
           <div class={`pricing__bar${plan.highlight ? ' pricing__bar--highlight' : ''}`}>
-            {plan.highlight && <span class="pricing__bar-badge">★ Ahorra más</span>}
+            {plan.highlight && <span class="pricing__bar-badge">{t.saveMore}</span>}
             <span class="pricing__bar-tag">{plan.tag}</span>
             <h4 class="pricing__bar-label">{plan.label}</h4>
             <p class="pricing__bar-desc">{plan.desc}</p>
@@ -298,7 +321,7 @@ note: 'El precio ya incluye la suscripción mensual de GoHighLevel, sin costos a
               class={`pricing__bar-cta${plan.highlight ? ' pricing__bar-cta--highlight' : ''}`}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Contratar ${plan.label}`}
+              aria-label={`${t.hire} ${plan.label}`}
             >
               {plan.cta}
             </a>
@@ -309,7 +332,7 @@ note: 'El precio ya incluye la suscripción mensual de GoHighLevel, sin costos a
 
     <!-- ══ CRM HighLevel — banner único, no es tabla comparativa ═ -->
     <div class="pricing__block" id="paquetes-crm">
-      <h3 class="pricing__block-title">CRM GoHighLevel</h3>
+      <h3 class="pricing__block-title">{en ? 'GoHighLevel CRM' : 'CRM GoHighLevel'}</h3>
       <div class="pricing__crm-banner">
         <div class="pricing__crm-copy">
           <span class="pricing__bar-tag pricing__bar-tag--light">{crmPlan.tag}</span>
@@ -334,7 +357,7 @@ note: 'El precio ya incluye la suscripción mensual de GoHighLevel, sin costos a
             class="pricing__bar-cta pricing__bar-cta--highlight"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Contratar CRM HighLevel"
+            aria-label={t.hireCrm}
           >
             {crmPlan.cta}
           </a>
@@ -343,9 +366,9 @@ note: 'El precio ya incluye la suscripción mensual de GoHighLevel, sin costos a
     </div>
 
     <p class="pricing__note">
-      ¿Proyecto especial o a medida?
+      {t.special}
       <a href="https://wa.link/wnb0m6" class="pricing__note-link" target="_blank" rel="noopener noreferrer">
-        Hablemos →
+        {t.talk}
       </a>
     </p>
 

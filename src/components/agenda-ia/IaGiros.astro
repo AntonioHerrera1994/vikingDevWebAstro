@@ -1,7 +1,11 @@
 ---
 
 import '../../styles/web/hl-industrias.css';
-import { iaGiros as d } from '../../data/agenda-ia';
+import * as iaEs from '../../data/agenda-ia';
+import * as iaEn from '../../data/en/agenda-ia';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { iaGiros: d } = en ? iaEn : iaEs;
 
 const check = '<polyline points="20 6 9 17 4 12"/>';
 ---
@@ -15,7 +19,7 @@ const check = '<polyline points="20 6 9 17 4 12"/>';
       <p class="section-subtitle">{d.intro}</p>
     </header>
 
-    <div class="hl-ind__tabs" role="tablist" aria-label="Tipos de negocio" data-reveal>
+    <div class="hl-ind__tabs" role="tablist" aria-label={en ? 'Business types' : 'Tipos de negocio'} data-reveal>
       {d.tabs.map((t, i) => (
         <button
           type="button"

@@ -1,5 +1,9 @@
 ---
 import '../styles/faq.css'
+import { getLang } from '../i18n';
+import { enFaqs } from '../data/en/home';
+
+const en = getLang(Astro.url) === 'en';
 
 // Reutilizable: sin props muestra la FAQ del home; las subpáginas pasan las suyas.
 interface FaqItem { q: string; a: string }
@@ -46,9 +50,13 @@ const defaultFaqs: FaqItem[] = [
 ];
 
 const {
-  title = 'Preguntas frecuentes sobre páginas web y marketing digital en Tijuana',
-  subtitle = 'Resolvemos las dudas más comunes sobre precios, tiempos, Ads y GoHighLevel.',
-  faqs = defaultFaqs,
+  title = en
+    ? 'Frequently asked questions about websites and digital marketing in Tijuana'
+    : 'Preguntas frecuentes sobre páginas web y marketing digital en Tijuana',
+  subtitle = en
+    ? 'Answers to the most common questions about pricing, timelines, Ads and GoHighLevel.'
+    : 'Resolvemos las dudas más comunes sobre precios, tiempos, Ads y GoHighLevel.',
+  faqs = en ? enFaqs : defaultFaqs,
 } = Astro.props;
 
 const stripHtml = (html: string): string => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -68,7 +76,7 @@ const faqSchema = {
   <div class="container faq__inner">
 
     <header class="faq__header">
-      <span class="section-label">Preguntas Frecuentes</span>
+      <span class="section-label">{en ? 'FAQ' : 'Preguntas Frecuentes'}</span>
       <h2 class="section-title" id="faq-title">{title}</h2>
       <p class="section-subtitle faq__subtitle">{subtitle}</p>
     </header>

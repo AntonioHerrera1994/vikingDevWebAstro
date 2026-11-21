@@ -1,6 +1,10 @@
 ---
 import '../../styles/web/hl-whatsapp.css';
-import { hlWhatsapp as d } from '../../data/crm-gohighlevel';
+import * as hlEs from '../../data/crm-gohighlevel';
+import * as hlEn from '../../data/en/crm-gohighlevel';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { hlWhatsapp: d } = en ? hlEn : hlEs;
 
 const check = '<polyline points="20 6 9 17 4 12"/>';
 const link = '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>';
@@ -34,17 +38,17 @@ const link = '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path
     <figure class="hl-wa__phone-wrap" data-reveal>
       <div class="hl-wa__phone">
         <div class="hl-wa__top">
-          <span class="hl-wa__avatar" aria-hidden="true">CS</span>
+          <span class="hl-wa__avatar" aria-hidden="true">{en ? 'SC' : 'CS'}</span>
           <span class="hl-wa__who">
             <strong>{d.chat.business}</strong>
-            <small>Respuesta automática activa</small>
+            <small>{en ? 'Auto-reply on' : 'Respuesta automática activa'}</small>
           </span>
         </div>
 
         <ol class="hl-wa__chat" data-hl-wa-chat>
           {d.chat.messages.map((m) => (
             <li class:list={['hl-wa__msg', `hl-wa__msg--${m.from}`]}>
-              {m.from === 'auto' && <span class="hl-wa__tag">Automático</span>}
+              {m.from === 'auto' && <span class="hl-wa__tag">{en ? 'Automatic' : 'Automático'}</span>}
               <span class="hl-wa__text">{m.text}</span>
               <time class="hl-wa__time">{m.time}</time>
             </li>

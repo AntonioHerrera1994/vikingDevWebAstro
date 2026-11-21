@@ -14,6 +14,9 @@
 
   if (!section) return;
 
+  /* Textos según idioma (vienen como data-* desde contacto.astro) */
+  var T = section.dataset;
+
   /* Precio combinado especial cuando se seleccionan ambos Ads */
   var ADS_BUNDLE_PRICE = 2500;
 
@@ -62,7 +65,7 @@
   }
 
   function formatMXN(num) {
-    return '$' + num.toLocaleString('es-MX') + ' MXN';
+    return '$' + num.toLocaleString(T.locale || 'es-MX') + ' MXN';
   }
 
   function updateTotal() {
@@ -70,20 +73,20 @@
     if (!totalEl) return;
 
     var hasCustom = Array.from(checkboxes).some(function (cb) {
-      return cb.checked && cb.dataset.label === 'Proyecto a la Medida';
+      return cb.checked && cb.dataset.custom === 'true';
     });
 
     var adsSelected = getSelectedAdsCount();
 
     totalEl.textContent = hasCustom && total === 0
-      ? 'Cotización personalizada'
-      : formatMXN(total) + (hasCustom ? ' + cotización esp.' : '');
+      ? T.custom
+      : formatMXN(total) + (hasCustom ? T.customSuffix : '');
 
     /* Mensaje contextual: si eligió ambos Ads, avisamos del descuento */
     if (totalLabelEl) {
       totalLabelEl.textContent = adsSelected === 2
-        ? 'Estimado de Inversión (incluye paquete Meta+Google):'
-        : 'Estimado de Inversión Inicial:';
+        ? T.totalLabelBundle
+        : T.totalLabel;
     }
 
     if (!noMotion) {
@@ -102,43 +105,16 @@
   });
 
   /* ── 3. CTA WhatsApp — mensaje natural ──────────────────── */
-  function buildNaturalMessage(selected) {
-    if (selected.length === 0) {
-      return 'Hola VikingDev! Vengo del cotizador de su web y me gustaría recibir más información sobre sus servicios. ¡Gracias!';
-    }
-
-    var webServices = ['Landing Page', 'Página Web Completa', 'Tienda E-Commerce', 'Proyecto a la Medida'];
-    var maintenanceServices = ['Consultoría y Mantenimiento'];
-    var adsServices = ['Meta Ads (no incluye inversión)', 'Google Ads (no incluye inversión)'];
-    var crmServices = ['CRM HighLevel'];
-
-    var web         = selected.filter(function (s) { return webServices.indexOf(s) !== -1; });
-    var maintenance = selected.filter(function (s) { return maintenanceServices.indexOf(s) !== -1; });
-    var ads         = selected.filter(function (s) { return adsServices.indexOf(s) !== -1; });
-    var crm         = selected.filter(function (s) { return crmServices.indexOf(s) !== -1; });
-
-    var friendlyName = {
-      'Landing Page': 'una landing page',
-      'Página Web Completa': 'una página web completa',
-      'Tienda E-Commerce': 'una tienda en línea',
-      'Proyecto a la Medida': 'un proyecto a la medida',
-      'Consultoría y Mantenimiento': 'consultoría y mantenimiento web',
-      'Meta Ads (no incluye inversión)': 'campañas en Meta Ads',
-      'Google Ads (no incluye inversión)': 'campañas en Google Ads',
-      'CRM HighLevel': 'un CRM en HighLevel'
-    };
-
-    var parts = [];
-    web.forEach(function (s)         { parts.push(friendlyName[s]); });
-    maintenance.forEach(function (s) { parts.push(friendlyName[s]); });
-    ads.forEach(function (s)         { parts.push(friendlyName[s]); });
-    crm.forEach(function (s)         { parts.push(friendlyName[s]); });
+  /* Cada checkbox trae su nombre "amigable" en data-friendly (en el orden
+     del formulario: web, mantenimiento, ads, CRM, a la medida). */
+  function buildNaturalMessage(parts) {
+    if (parts.length === 0) return T.msgEmpty;
 
     var serviceList = parts.length === 1
       ? parts[0]
-      : parts.slice(0, -1).join(', ') + ' y ' + parts[parts.length - 1];
+      : parts.slice(0, -1).join(', ') + T.and + parts[parts.length - 1];
 
-    return 'Hola VikingDev! Vengo del cotizador de su web y me gustaría trabajar ' + serviceList + '. ¿Me pueden dar más información? ¡Gracias!';
+    return T.msgStart + serviceList + T.msgEnd;
   }
 
   function updateCTA() {
@@ -146,7 +122,7 @@
 
     var selected = [];
     checkboxes.forEach(function (cb) {
-      if (cb.checked) selected.push(cb.dataset.label || '');
+      if (cb.checked) selected.push(cb.dataset.friendly || cb.dataset.label || '');
     });
 
     var msg = encodeURIComponent(buildNaturalMessage(selected));

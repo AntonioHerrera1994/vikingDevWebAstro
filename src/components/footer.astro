@@ -1,6 +1,11 @@
 ---
 import '../styles/footer.css'
 import FooterLogo from '../assets/vikigdev-blanco.webp'
+import { getLang, r, homeAnchor } from '../i18n';
+
+const lang = getLang(Astro.url);
+const en = lang === 'en';
+const home = r('home', lang);
 
 const currentYear = new Date().getFullYear();
 
@@ -8,17 +13,17 @@ const currentYear = new Date().getFullYear();
 // Al publicar cada subpágina, cambia su href (ver comentarios).
 const links = {
   servicios: [
-    { label: 'Páginas Web',          href: '/paginas-web-tijuana/' }, 
-    { label: 'Google Ads y Meta Ads',           href: '/publicidad-google-meta-tijuana/' },
-    { label: 'CRM GoHighLevel',                 href: '/crm-gohighlevel-tijuana/' },
-    { label: 'Paquetes y Precios',              href: '/#paquetes'  },
+    { label: en ? 'Websites' : 'Páginas Web',                          href: r('web', lang) },
+    { label: en ? 'Google Ads & Meta Ads' : 'Google Ads y Meta Ads',   href: r('ads', lang) },
+    { label: en ? 'GoHighLevel CRM' : 'CRM GoHighLevel',               href: r('crm', lang) },
+    { label: en ? 'Packages & Pricing' : 'Paquetes y Precios',         href: homeAnchor('#paquetes', lang) },
   ],
   empresa: [
-    { label: 'Portafolio',            href: '/#proyectos'   },
-    { label: 'Testimonios',           href: '/#testimonios' },
-    { label: 'Preguntas Frecuentes',  href: '/#faq'         },
-    { label: 'Blog',                  href: '/blog'         },
-    { label: 'Cotizador',             href: '/#cotizador'   },
+    { label: en ? 'Portfolio' : 'Portafolio',                  href: homeAnchor('#proyectos', lang)   },
+    { label: en ? 'Testimonials' : 'Testimonios',              href: homeAnchor('#testimonios', lang) },
+    { label: en ? 'FAQ' : 'Preguntas Frecuentes',              href: homeAnchor('#faq', lang)         },
+    { label: 'Blog',                                         href: en ? r('blog', 'en') : '/blog' },
+    { label: en ? 'Quote Calculator' : 'Cotizador',            href: homeAnchor('#cotizador', lang)   },
     { label: 'ASLO Auctions',             href: 'https://www.asloauctions.com/',   external: true },
     { label: 'CodiceAgents',          href: 'https://codiceagents.com/', external: true },
   ],
@@ -52,7 +57,9 @@ const businessSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: 'VikingDev',
-  description: 'Agencia de marketing digital en Tijuana: páginas web, campañas en Google y Meta Ads, y CRM con GoHighLevel.',
+  description: en
+    ? 'Digital marketing agency in Tijuana: websites, Google and Meta Ads campaigns, and GoHighLevel CRM.'
+    : 'Agencia de marketing digital en Tijuana: páginas web, campañas en Google y Meta Ads, y CRM con GoHighLevel.',
   url: 'https://vikingdevtj.com/',
   logo: 'https://vikingdevtj.com/og-image.jpg', // cambia por la URL fija de tu logo en /public
   image: 'https://vikingdevtj.com/og-image.jpg',
@@ -71,12 +78,12 @@ const businessSchema = {
     { '@type': 'State', name: 'Baja California' },
   ],
   knowsAbout: [
-    'Diseño de páginas web',
-    'Tiendas en línea',
+    en ? 'Web design' : 'Diseño de páginas web',
+    en ? 'Online stores' : 'Tiendas en línea',
     'Google Ads',
     'Meta Ads',
     'GoHighLevel',
-    'Automatización de ventas',
+    en ? 'Sales automation' : 'Automatización de ventas',
     'SEO',
   ],
   sameAs: [
@@ -84,28 +91,63 @@ const businessSchema = {
     'https://www.linkedin.com/company/vikingdev/',
   ],
 };
+
+const t = en
+  ? {
+      footerLabel: 'VikingDev footer',
+      ctaTitle: 'Ready to win more clients in Tijuana?',
+      ctaDesc: 'Get a quote for your website, Ads campaign or GoHighLevel CRM in under a minute. We reply within 24 hours.',
+      ctaLabel: 'Get a project quote from VikingDev',
+      ctaBtn: 'Get Your Free Project Quote',
+      logoLabel: 'VikingDev — go to home',
+      logoAlt: 'VikingDev, digital marketing agency in Tijuana',
+      tagline: 'Digital marketing agency in Tijuana. We build websites, run Google and Meta Ads campaigns, and automate your sales with GoHighLevel.',
+      socialLabel: 'VikingDev social media',
+      socialOn: 'VikingDev on',
+      partnerLabel: 'Snitch Agency, strategic branding partner',
+      services: 'Services', company: 'Company', contact: 'Contact',
+      location: 'Tijuana, Baja California, Mexico',
+      copy: 'VikingDev · Digital marketing agency in Tijuana.',
+      privacy: 'Privacy Notice', terms: 'Terms & Conditions',
+    }
+  : {
+      footerLabel: 'Pie de página VikingDev',
+      ctaTitle: '¿Listo para conseguir más clientes en Tijuana?',
+      ctaDesc: 'Cotiza tu página web, campaña de Ads o CRM con GoHighLevel en menos\n          de un minuto. Respondemos en menos de 24 horas.',
+      ctaLabel: 'Cotizar proyecto con VikingDev',
+      ctaBtn: 'Cotiza Tu Proyecto Gratis',
+      logoLabel: 'VikingDev — ir al inicio',
+      logoAlt: 'VikingDev, agencia de marketing digital en Tijuana',
+      tagline: 'Agencia de marketing digital en Tijuana. Creamos páginas web,\n          campañas en Google y Meta Ads, y automatizamos tus ventas con\n          GoHighLevel.',
+      socialLabel: 'Redes sociales de VikingDev',
+      socialOn: 'VikingDev en',
+      partnerLabel: 'Snitch Agency, socio estratégico en branding',
+      services: 'Servicios', company: 'Empresa', contact: 'Contacto',
+      location: 'Tijuana, Baja California, México',
+      copy: 'VikingDev · Agencia de marketing digital en Tijuana.',
+      privacy: 'Aviso de Privacidad', terms: 'Términos y Condiciones',
+    };
 ---
 
-<footer class="footer" aria-label="Pie de página VikingDev">
+<footer class="footer" aria-label={t.footerLabel}>
 
   <!-- ── CTA final de conversión ──────────────────────────── -->
   <div class="footer__cta-band">
     <div class="container footer__cta-inner">
       <div class="footer__cta-copy">
         <h2 class="footer__cta-title">
-          ¿Listo para conseguir más clientes en Tijuana?
+          {t.ctaTitle}
         </h2>
         <p class="footer__cta-desc">
-          Cotiza tu página web, campaña de Ads o CRM con GoHighLevel en menos
-          de un minuto. Respondemos en menos de 24 horas.
+          {t.ctaDesc}
         </p>
       </div>
       <a
-        href="/#cotizador"
+        href={homeAnchor('#cotizador', lang)}
         class="footer__cta-btn"
-        aria-label="Cotizar proyecto con VikingDev"
+        aria-label={t.ctaLabel}
       >
-        Cotiza Tu Proyecto Gratis
+        {t.ctaBtn}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="5" y1="12" x2="19" y2="12"/>
           <polyline points="12 5 19 12 12 19"/>
@@ -120,31 +162,29 @@ const businessSchema = {
 
       <!-- Columna 1: Logo + tagline + social -->
       <div class="footer__brand">
-        <a href="/" class="footer__logo" aria-label="VikingDev — ir al inicio">
+        <a href={home} class="footer__logo" aria-label={t.logoLabel}>
           <img
             src={FooterLogo.src}
             width={150}
             height={Math.round((FooterLogo.height / FooterLogo.width) * 150)}
-            alt="VikingDev, agencia de marketing digital en Tijuana"
+            alt={t.logoAlt}
             loading="lazy"
             decoding="async"
           />
         </a>
         <p class="footer__tagline">
-          Agencia de marketing digital en Tijuana. Creamos páginas web,
-          campañas en Google y Meta Ads, y automatizamos tus ventas con
-          GoHighLevel.
+          {t.tagline}
         </p>
 
         <!-- Redes sociales -->
-        <div class="footer__social" aria-label="Redes sociales de VikingDev">
+        <div class="footer__social" aria-label={t.socialLabel}>
           {social.map((s) => (
             <a
               href={s.href}
               class="footer__social-link"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`VikingDev en ${s.label}`}
+              aria-label={`${t.socialOn} ${s.label}`}
               set:html={s.icon}
             />
           ))}
@@ -156,7 +196,7 @@ const businessSchema = {
           class="footer__partner"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Snitch Agency, socio estratégico en branding"
+          aria-label={t.partnerLabel}
         >
           <span class="footer__partner-label">Partner</span>
           <span class="footer__partner-name">Snitch Agency</span>
@@ -165,8 +205,8 @@ const businessSchema = {
       </div>
 
       <!-- Columna 2: Servicios -->
-      <nav class="footer__nav" aria-label="Servicios">
-        <h3 class="footer__nav-title">Servicios</h3>
+      <nav class="footer__nav" aria-label={t.services}>
+        <h3 class="footer__nav-title">{t.services}</h3>
         <ul class="footer__nav-list">
           {links.servicios.map((l) => (
             <li>
@@ -177,8 +217,8 @@ const businessSchema = {
       </nav>
 
       <!-- Columna 3: Empresa -->
-      <nav class="footer__nav" aria-label="Empresa">
-        <h3 class="footer__nav-title">Empresa</h3>
+      <nav class="footer__nav" aria-label={t.company}>
+        <h3 class="footer__nav-title">{t.company}</h3>
         <ul class="footer__nav-list">
           {links.empresa.map((l) => (
             <li>
@@ -203,7 +243,7 @@ const businessSchema = {
 
       <!-- Columna 4: Contacto -->
       <div class="footer__nav">
-        <h3 class="footer__nav-title">Contacto</h3>
+        <h3 class="footer__nav-title">{t.contact}</h3>
         <address class="footer__address">
           <ul class="footer__nav-list">
             {links.contacto.map((l) => (
@@ -219,7 +259,7 @@ const businessSchema = {
               </li>
             ))}
             <li>
-              <span class="footer__nav-text">Tijuana, Baja California, México</span>
+              <span class="footer__nav-text">{t.location}</span>
             </li>
           </ul>
         </address>
@@ -232,15 +272,15 @@ const businessSchema = {
   <div class="footer__bottom">
     <div class="container footer__bottom-inner">
       <p class="footer__copy">
-        © {currentYear} VikingDev · Agencia de marketing digital en Tijuana.
+        © {currentYear} {t.copy}
       </p>
       <nav class="footer__legal" aria-label="Legal">
-        <a href="/aviso-de-privacidad" class="footer__legal-link">
-          Aviso de Privacidad
+        <a href={en ? r('privacy', 'en') : '/aviso-de-privacidad'} class="footer__legal-link">
+          {t.privacy}
         </a>
         <span class="footer__legal-sep" aria-hidden="true">·</span>
-        <a href="/terminos-y-condiciones" class="footer__legal-link">
-          Términos y Condiciones
+        <a href={en ? r('terms', 'en') : '/terminos-y-condiciones'} class="footer__legal-link">
+          {t.terms}
         </a>
       </nav>
     </div>

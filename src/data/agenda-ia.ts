@@ -13,7 +13,7 @@ export const iaMeta = {
 // AJUSTA: rutas reales de tus otras páginas (deben coincidir con las publicadas)
 export const iaLinks = {
   web: '/paginas-web-tijuana/',
-  ads: '/publicidad-google-facebook-tijuana/',
+  ads: '/publicidad-google-meta-tijuana/',
 };
 
 // COMPLETA: tu código de referido de CodiceAgents (déjalo vacío si no tienes)

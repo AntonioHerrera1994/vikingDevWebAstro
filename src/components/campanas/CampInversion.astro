@@ -1,6 +1,10 @@
 ---
 import '../../styles/web/camp-inversion.css';
-import { adInversion as d, quoterLabels } from '../../data/publicidad';
+import * as adEs from '../../data/publicidad';
+import * as adEn from '../../data/en/publicidad';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { adInversion: d, quoterLabels } = en ? adEn : adEs;
 
 const mxn = (n: number) => `$${n.toLocaleString('es-MX')}`;
 const defaultPlan = d.plans[0];
@@ -34,14 +38,14 @@ const total = defaultPlan.fee + d.budget.value;
       <!-- Calculadora -->
       <form class="camp-inv__calc glass-panel" data-reveal data-camp-inv-calc>
         <fieldset class="camp-inv__plans">
-          <legend class="camp-inv__legend">1. ¿Qué gestión necesitas?</legend>
+          <legend class="camp-inv__legend">{en ? '1. Which management do you need?' : '1. ¿Qué gestión necesitas?'}</legend>
           <div class="camp-inv__radios">
             {d.plans.map((p, i) => (
               <label class="camp-inv__radio">
                 <input type="radio" name="camp-plan" value={p.fee} data-quoter={quoterLabels[p.id as keyof typeof quoterLabels]} checked={i === 0} />
                 <span>
                   <strong>{p.label}</strong>
-                  <small>{mxn(p.fee)}/mes</small>
+                  <small>{mxn(p.fee)}{en ? '/mo' : '/mes'}</small>
                 </span>
               </label>
             ))}
@@ -49,7 +53,7 @@ const total = defaultPlan.fee + d.budget.value;
         </fieldset>
 
         <div class="camp-inv__range-wrap">
-          <label class="camp-inv__legend" for="camp-inv-budget">2. Presupuesto mensual para anuncios</label>
+          <label class="camp-inv__legend" for="camp-inv-budget">{en ? '2. Monthly ad budget (MXN)' : '2. Presupuesto mensual para anuncios'}</label>
           <output class="camp-inv__budget-out" for="camp-inv-budget" data-out-budget>{mxn(d.budget.value)}</output>
           <input
             id="camp-inv-budget"
@@ -73,15 +77,15 @@ const total = defaultPlan.fee + d.budget.value;
             <span class="camp-inv__bar-budget" data-bar-budget></span>
           </div>
           <dl class="camp-inv__rows">
-            <div><dt>Gestión VikingDev</dt><dd data-out-fee>{mxn(defaultPlan.fee)}</dd></div>
-            <div><dt>Anuncios (directo a Google o Meta)</dt><dd data-out-ads>{mxn(d.budget.value)}</dd></div>
-            <div class="camp-inv__total"><dt>Inversión mensual estimada</dt><dd data-out-total>{mxn(total)} MXN</dd></div>
+            <div><dt>{en ? 'VikingDev management' : 'Gestión VikingDev'}</dt><dd data-out-fee>{mxn(defaultPlan.fee)}</dd></div>
+            <div><dt>{en ? 'Ads (paid directly to Google or Meta)' : 'Anuncios (directo a Google o Meta)'}</dt><dd data-out-ads>{mxn(d.budget.value)}</dd></div>
+            <div class="camp-inv__total"><dt>{en ? 'Estimated monthly investment' : 'Inversión mensual estimada'}</dt><dd data-out-total>{mxn(total)} MXN</dd></div>
           </dl>
         </div>
 
         <p class="camp-inv__disclaimer" id="camp-inv-disclaimer">{d.disclaimer}</p>
 
-        <a href="#cotizador" class="btn btn--primary camp-inv__cta" data-quoter-select={quoterLabels.meta}>Cotizar con este presupuesto</a>
+        <a href="#cotizador" class="btn btn--primary camp-inv__cta" data-quoter-select={quoterLabels.meta}>{en ? 'Get a quote with this budget' : 'Cotizar con este presupuesto'}</a>
       </form>
 
     </div>

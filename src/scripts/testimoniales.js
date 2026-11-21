@@ -186,7 +186,7 @@
       var btn = document.createElement('button');
       btn.className = 'testi__dot' + (i === 0 ? ' is-active' : '');
       btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-label', 'Ver testimonio ' + (i + 1));
+      btn.setAttribute('aria-label', (document.documentElement.lang === 'en' ? 'View testimonial ' : 'Ver testimonio ') + (i + 1));
       btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
       btn.setAttribute('type', 'button');
       btn.dataset.index = i;

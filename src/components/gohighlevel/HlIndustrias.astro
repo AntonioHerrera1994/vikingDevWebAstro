@@ -1,6 +1,10 @@
 ---
 import '../../styles/web/hl-industrias.css';
-import { hlIndustrias as d } from '../../data/crm-gohighlevel';
+import * as hlEs from '../../data/crm-gohighlevel';
+import * as hlEn from '../../data/en/crm-gohighlevel';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { hlIndustrias: d } = en ? hlEn : hlEs;
 
 const check = '<polyline points="20 6 9 17 4 12"/>';
 ---
@@ -14,7 +18,7 @@ const check = '<polyline points="20 6 9 17 4 12"/>';
       <p class="section-subtitle">{d.intro}</p>
     </header>
 
-    <div class="hl-ind__tabs" role="tablist" aria-label="Giros de negocio" data-reveal>
+    <div class="hl-ind__tabs" role="tablist" aria-label={en ? 'Industries' : 'Giros de negocio'} data-reveal>
       {d.tabs.map((t, i) => (
         <button
           type="button"

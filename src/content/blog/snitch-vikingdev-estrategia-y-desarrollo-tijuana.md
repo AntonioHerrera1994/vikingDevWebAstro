@@ -33,8 +33,8 @@ Lo que aporta Snitch a cada proyecto:
 [VikingDev](/) es la parte tecnica de la ecuacion. Desde Tijuana construimos la infraestructura donde la estrategia se convierte en ventas:
 
 - **[Paginas web en Tijuana](/paginas-web-tijuana/)** rapidas, optimizadas para SEO y pensadas para convertir.
-- **[Publicidad en Google y Meta](/publicidad-google-facebook-tijuana/)** con medicion real de cada peso invertido.
-- **[CRM y automatizacion de ventas](/crm-gohighlevel/)** para que ningun prospecto se quede sin respuesta.
+- **[Publicidad en Google y Meta](/publicidad-google-meta-tijuana/)** con medicion real de cada peso invertido.
+- **[CRM y automatizacion de ventas](/crm-gohighlevel-tijuana/)** para que ningun prospecto se quede sin respuesta.
 - **[Agenda con IA](/agenda-con-ia/)** para negocios que viven de las citas.
 
 ## Lo novedoso: la IA ya esta recomendando negocios (y no siempre el mismo)

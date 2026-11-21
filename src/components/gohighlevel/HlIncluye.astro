@@ -1,7 +1,12 @@
 ---
 // Reutiliza el diseño bento de PwBeneficios (pw-beneficios.css / pw-beneficios.js)
 import '../../styles/web/pw-beneficios.css';
-import { hlIncluye as d, type HlIcon } from '../../data/crm-gohighlevel';
+import * as hlEs from '../../data/crm-gohighlevel';
+import * as hlEn from '../../data/en/crm-gohighlevel';
+import { type HlIcon } from '../../data/crm-gohighlevel';
+import { getLang } from '../../i18n';
+const en = getLang(Astro.url) === 'en';
+const { hlIncluye: d } = en ? hlEn : hlEs;
 
 const icons: Record<HlIcon, string> = {
   shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
