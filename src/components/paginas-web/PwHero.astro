@@ -1,4 +1,6 @@
 ---
+import { diagnostico } from '../../data/diagnostico';
+import '../../styles/diagnostico.css';
 import '../../styles/web/pw-hero.css';
 import * as pwEs from '../../data/paginas-web';
 import * as pwEn from '../../data/en/paginas-web';
@@ -35,6 +37,9 @@ const t = en
         <a href="#cotizador" class="btn btn--primary">{t.cta1}</a>
         <a href="#portafolio" class="btn btn--outline">{t.cta2}</a>
       </div>
+      <a href="#diagnostico" class="diag-hero-link">
+        {diagnostico[en ? 'en' : 'es'].web.heroLink} <span aria-hidden="true">→</span>
+      </a>
 
       <p class="pw-hero__proof">
         <span class="pw-hero__proof-dot" aria-hidden="true"></span>

@@ -1,4 +1,5 @@
 ---
+import Diagnostico from '../../components/Diagnostico.astro';
 import '../../styles/global.css'
 
 import Navbar from '../../components/navbar.astro';       // AJUSTA igual que en paginas-web-tijuana.astro
@@ -39,12 +40,12 @@ const serviceSchema = {
     '@type': 'Offer',
     name: 'Managed GoHighLevel CRM, subscription included',
     price: hlPrecio.priceValue,
-    priceCurrency: 'MXN',
+    priceCurrency: hlPrecio.priceCurrency,
     url: `${hlMeta.url}#precio`,
     priceSpecification: {
       '@type': 'UnitPriceSpecification',
       price: hlPrecio.priceValue,
-      priceCurrency: 'MXN',
+      priceCurrency: hlPrecio.priceCurrency,
       unitText: 'MONTH',
     },
   },
@@ -172,6 +173,7 @@ const breadcrumbSchema = {
       <HlAutomatizacion />
       <HlIndustrias />
       <HlPrecio />
+      <Diagnostico variant="crm" />
       <PwProceso label={hlProceso.label} data={hlProceso} />
       <Cotizador />
       <Faq title={hlFaq.title} subtitle={hlFaq.subtitle} faqs={hlFaq.faqs} />

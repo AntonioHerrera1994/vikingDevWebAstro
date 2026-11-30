@@ -1,4 +1,5 @@
 ---
+import Diagnostico from '../components/Diagnostico.astro';
 
 import '../styles/global.css'
 import Navbar from '../components/navbar.astro';     
@@ -108,6 +109,7 @@ const breadcrumbSchema = {
       <IaAgentes />
       <IaGiros />
       <IaPlanes />
+      <Diagnostico variant="ia" />
       <PwProceso label={iaProceso.label} data={iaProceso} />
       
       <Faq title={iaFaq.title} subtitle={iaFaq.subtitle} faqs={iaFaq.faqs} />

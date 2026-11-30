@@ -263,8 +263,8 @@ export const enAdsPlans = [
 ];
 
 export const enCrmPlan = {
-  price: '$2,500',
-  currency: 'MXN + VAT',
+  price: '$200',
+  currency: 'USD + VAT',
   period: '/ month',
   tag: 'Automation · All-inclusive',
   desc: 'We run your GoHighLevel CRM from start to finish: pipelines, automations, lead follow-up and reporting.',

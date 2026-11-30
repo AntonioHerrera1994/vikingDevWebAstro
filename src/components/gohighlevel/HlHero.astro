@@ -1,4 +1,6 @@
 ---
+import { diagnostico } from '../../data/diagnostico';
+import '../../styles/diagnostico.css';
 import '../../styles/web/hl-hero.css';
 import * as hlEs from '../../data/crm-gohighlevel';
 import * as hlEn from '../../data/en/crm-gohighlevel';
@@ -42,6 +44,9 @@ const columns = t.columns;
         <a href="#cotizador" class="btn btn--primary" data-quoter-select="CRM GoHighLevel">{t.cta1}</a>
         <a href="#incluye" class="btn btn--outline">{t.cta2}</a>
       </div>
+      <a href="#diagnostico" class="diag-hero-link">
+        {diagnostico[en ? 'en' : 'es'].crm.heroLink} <span aria-hidden="true">→</span>
+      </a>
 
       <p class="hl-hero__proof">
         <span class="hl-hero__proof-dot" aria-hidden="true"></span>

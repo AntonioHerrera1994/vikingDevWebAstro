@@ -64,6 +64,15 @@
     return total;
   }
 
+  /* Servicios cobrados en dólares (data-usd), p. ej. CRM GoHighLevel */
+  function calcUSD() {
+    var usd = 0;
+    checkboxes.forEach(function (cb) {
+      if (cb.checked) usd += parseInt(cb.dataset.usd || 0, 10);
+    });
+    return usd;
+  }
+
   function formatMXN(num) {
     return '$' + num.toLocaleString(T.locale || 'es-MX') + ' MXN';
   }
@@ -78,9 +87,15 @@
 
     var adsSelected = getSelectedAdsCount();
 
-    totalEl.textContent = hasCustom && total === 0
-      ? T.custom
-      : formatMXN(total) + (hasCustom ? T.customSuffix : '');
+    var usd = calcUSD();
+    var usdText = usd > 0 ? '$' + usd.toLocaleString(T.locale || 'es-MX') + T.usdSuffix : '';
+    if (total === 0 && usd > 0) {
+      totalEl.textContent = usdText + (hasCustom ? T.customSuffix : '');
+    } else {
+      totalEl.textContent = hasCustom && total === 0
+        ? T.custom
+        : formatMXN(total) + (usdText ? ' + ' + usdText : '') + (hasCustom ? T.customSuffix : '');
+    }
 
     /* Mensaje contextual: si eligió ambos Ads, avisamos del descuento */
     if (totalLabelEl) {

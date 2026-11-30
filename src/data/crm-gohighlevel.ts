@@ -4,7 +4,7 @@
 export const hlMeta = {
   title: 'GoHighLevel en Español: CRM para tu Negocio | VikingDev',
   description:
-    'Implementamos y administramos HighLevel en español: pipeline, seguimiento automático, recordatorios y reseñas en Google. Suscripción incluida.',
+    'Implementamos y administramos HighLevel en español: pipeline, seguimiento automático, recordatorios y reseñas en Google. Suscripción incluida, $200 USD al mes.',
   url: 'https://vikingdevtj.com/crm-gohighlevel-tijuana/',
   image: 'https://vikingdevtj.com/og-image.jpg',
 };
@@ -74,7 +74,7 @@ export const hlIncluye = {
     {
       icon: 'shield' as HlIcon,
       title: 'Suscripción y administración incluidas',
-      text: 'Un solo pago mensual en pesos: la plataforma, la configuración, los ajustes y el soporte. Tú te enfocas en vender.',
+      text: 'Un solo pago mensual de $200 USD: la plataforma, la configuración, los ajustes y el soporte. Tú te enfocas en vender.',
     },
     { icon: 'pipeline' as HlIcon, title: 'Pipeline de ventas', text: 'Tablero visual (Kanban) para ver en qué etapa está cada prospecto.' },
     { icon: 'inbox' as HlIcon, title: 'Bandeja unificada', text: 'WhatsApp, SMS, correo, Facebook e Instagram en un mismo lugar.' },
@@ -193,11 +193,12 @@ export const hlIndustrias = {
 
 export const hlPrecio = {
   label: 'Precio',
-  h2: 'GoHighLevel con precio fijo en pesos',
-  intro: 'Un solo pago mensual, sin cargos sorpresa en dólares.',
-  price: '$2,500',
-  priceValue: 2500,
-  period: 'MXN + IVA al mes',
+  h2: 'GoHighLevel administrado por $200 USD al mes',
+  intro: 'Un solo pago mensual que incluye la plataforma, la configuración y el soporte, sin cargos sorpresa.',
+  price: '$200',
+  priceValue: 200,
+  priceCurrency: 'USD',
+  period: 'USD + IVA al mes',
   note: 'Este precio ya incluye la suscripción mensual de la plataforma HighLevel, sin costos aparte.',
   features: [
     'Suscripción de HighLevel incluida',
@@ -215,7 +216,7 @@ export const hlPrecio = {
   compare: {
     head: ['', 'Por tu cuenta', 'Con VikingDev'],
     rows: [
-      ['Suscripción de la plataforma', 'La pagas aparte, en dólares', 'Incluida, en pesos'],
+      ['Suscripción de la plataforma', 'La pagas aparte', 'Incluida en tus $200 USD'],
       ['Configuración inicial', 'La haces tú', 'La hacemos nosotros'],
       ['Automatizaciones y WhatsApp', 'Aprender y configurar', 'Diseñadas para tu proceso'],
       ['Migración de contactos', 'Manual', 'Incluida'],
@@ -266,7 +267,7 @@ export const hlFaq = {
     },
     {
       q: '¿Cuánto cuesta GoHighLevel?',
-      a: 'Con VikingDev pagas $2,500 MXN + IVA al mes, con la suscripción de la plataforma incluida, además de la configuración, las automatizaciones, la capacitación y el soporte. Si contratas por tu cuenta, la suscripción se paga directo a HighLevel en dólares y la configuración corre por tu cuenta. Revisa el detalle en <a href="#precio">precio</a>.',
+      a: 'Con VikingDev pagas $200 USD + IVA al mes, con la suscripción de la plataforma incluida, además de la configuración, las automatizaciones, la capacitación y el soporte. Si contratas por tu cuenta, la suscripción se paga directo a HighLevel y la configuración corre por tu cuenta. Revisa el detalle en <a href="#precio">precio</a>.',
     },
     {
       q: '¿GoHighLevel está en español?',

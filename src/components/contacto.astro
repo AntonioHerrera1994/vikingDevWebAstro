@@ -15,7 +15,7 @@ const items = en
       { price: 1500, label: 'Meta Ads (ad spend not included)', aria: 'Meta Ads: $1,500 MXN per month (management only, ad spend not included)', group: 'ads', text: 'Meta Ads', note: '· $1,500/mo', friendly: 'Meta Ads campaigns' },
       { price: 1500, label: 'Google Ads (ad spend not included)', aria: 'Google Ads: $1,500 MXN per month (management only, ad spend not included)', group: 'ads', text: 'Google Ads', note: '· $1,500/mo', friendly: 'Google Ads campaigns' },
       { price: 2500, label: 'Meta Ads + Google Ads (ad spend not included)', aria: 'Meta Ads and Google Ads: $2,500 MXN per month (combined management, ad spend not included)', group: 'ads', text: 'Meta + Google Ads', note: '· $2,500/mo', friendly: 'Meta Ads and Google Ads campaigns' },
-      { price: 2500, label: 'GoHighLevel CRM', aria: 'GoHighLevel CRM: $2,500 MXN per month, platform subscription included', text: 'GoHighLevel CRM', note: '· $2,500/mo', friendly: 'a GoHighLevel CRM' },
+      { price: 0, usd: 200, label: 'GoHighLevel CRM', aria: 'GoHighLevel CRM: $200 USD per month, platform subscription included', text: 'GoHighLevel CRM', note: '· $200 USD/mo', friendly: 'a GoHighLevel CRM' },
       { price: 0, label: 'Custom Project', aria: 'Custom Project: personalized quote', text: 'Custom Project', note: '· custom quote', friendly: 'a custom project', custom: true },
     ]
   : [
@@ -26,7 +26,7 @@ const items = en
       { price: 1500, label: 'Meta Ads (no incluye inversión)', aria: 'Meta Ads: $1,500 MXN al mes (gestión, no incluye inversión)', group: 'ads', text: 'Meta Ads', note: '· $1,500/mes', friendly: 'campañas en Meta Ads' },
       { price: 1500, label: 'Google Ads (no incluye inversión)', aria: 'Google Ads: $1,500 MXN al mes (gestión, no incluye inversión)', group: 'ads', text: 'Google Ads', note: '· $1,500/mes', friendly: 'campañas en Google Ads' },
       { price: 2500, label: 'Meta Ads + Google Ads (no incluye inversión)', aria: 'Meta Ads y Google Ads: $2,500 MXN al mes (gestión combinada, no incluye inversión)', group: 'ads', text: 'Meta + Google Ads', note: '· $2,500/mes', friendly: 'campañas en Meta Ads y Google Ads' },
-      { price: 2500, label: 'CRM GoHighLevel', aria: 'CRM GoHighLevel: $2,500 MXN al mes, incluye la suscripción de la plataforma', text: 'CRM GoHighLevel', note: '· $2,500/mes', friendly: 'un CRM en GoHighLevel' },
+      { price: 0, usd: 200, label: 'CRM GoHighLevel', aria: 'CRM GoHighLevel: $200 USD al mes, incluye la suscripción de la plataforma', text: 'CRM GoHighLevel', note: '· $200 USD/mes', friendly: 'un CRM en GoHighLevel' },
       { price: 0, label: 'Proyecto a la Medida', aria: 'Proyecto a la Medida: cotización personalizada', text: 'Proyecto a la Medida', note: '· cotización esp.', friendly: 'un proyecto a la medida', custom: true },
     ];
 
@@ -60,6 +60,7 @@ const t = en
       totalLabelBundle: 'Estimated Investment (includes Meta+Google bundle):',
       custom: 'Custom quote',
       customSuffix: ' + custom quote',
+      usdSuffix: ' USD/mo',
       ctaLabel: 'Request a formal quote via WhatsApp',
       cta: 'Request Quote',
       msgEmpty: 'Hi VikingDev! I’m coming from the quote calculator on your website and I’d like more information about your services. Thanks!',
@@ -77,6 +78,7 @@ const t = en
       totalLabelBundle: 'Estimado de Inversión (incluye paquete Meta+Google):',
       custom: 'Cotización personalizada',
       customSuffix: ' + cotización esp.',
+      usdSuffix: ' USD/mes',
       ctaLabel: 'Solicitar cotización formal por WhatsApp',
       cta: 'Solicitar Cotización',
       msgEmpty: 'Hola VikingDev! Vengo del cotizador de su web y me gustaría recibir más información sobre sus servicios. ¡Gracias!',
@@ -95,6 +97,7 @@ const t = en
   data-total-label-bundle={t.totalLabelBundle}
   data-custom={t.custom}
   data-custom-suffix={t.customSuffix}
+  data-usd-suffix={t.usdSuffix}
   data-msg-empty={t.msgEmpty}
   data-msg-start={t.msgStart}
   data-msg-end={t.msgEnd}
@@ -144,6 +147,7 @@ const t = en
                   type="checkbox"
                   class="quoter__checkbox"
                   data-price={String(it.price)}
+                  data-usd={it.usd ? String(it.usd) : undefined}
                   data-label={it.label}
                   data-key={keys[i]}
                   data-friendly={it.friendly}

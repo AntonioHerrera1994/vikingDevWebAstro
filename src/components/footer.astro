@@ -2,6 +2,7 @@
 import '../styles/footer.css'
 import FooterLogo from '../assets/vikigdev-blanco.webp'
 import { getLang, r, homeAnchor } from '../i18n';
+import { diagnostico, bookingHref } from '../data/diagnostico';
 
 const lang = getLang(Astro.url);
 const en = lang === 'en';
@@ -142,6 +143,7 @@ const t = en
           {t.ctaDesc}
         </p>
       </div>
+      <div class="footer__cta-actions">
       <a
         href={homeAnchor('#cotizador', lang)}
         class="footer__cta-btn"
@@ -153,6 +155,16 @@ const t = en
           <polyline points="12 5 19 12 12 19"/>
         </svg>
       </a>
+      <a
+        href={bookingHref(diagnostico[lang].general.message)}
+        class="footer__cta-alt"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-diag-cta="footer"
+      >
+        {en ? 'or book a free 30-min assessment' : 'o agenda un diagnóstico gratis de 30 min'}
+      </a>
+      </div>
     </div>
   </div>
 

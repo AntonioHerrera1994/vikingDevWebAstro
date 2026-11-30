@@ -1,4 +1,6 @@
 ---
+import { diagnostico } from '../../data/diagnostico';
+import '../../styles/diagnostico.css';
 import '../../styles/web/ia-hero.css';
 import * as iaEs from '../../data/agenda-ia';
 import * as iaEn from '../../data/en/agenda-ia';
@@ -41,6 +43,9 @@ const t = en
         <a href="#demo" class="btn btn--primary">{t.cta1}</a>
         <a href="#planes" class="btn ia-hero__ghost">{t.cta2}</a>
       </div>
+      <a href="#diagnostico" class="diag-hero-link diag-hero-link--light">
+        {diagnostico[en ? 'en' : 'es'].ia.heroLink} <span aria-hidden="true">→</span>
+      </a>
     </div>
 
     <!-- ── Visual: conversación con el agente (decorativa) ── -->

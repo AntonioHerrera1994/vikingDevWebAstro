@@ -1,4 +1,5 @@
 ---
+import Diagnostico from '../../components/Diagnostico.astro';
 import '../../styles/global.css'
 
 import Navbar from '../../components/navbar.astro';       // AJUSTA igual que en paginas-web-tijuana.astro
@@ -188,6 +189,7 @@ const breadcrumbSchema = {
 
       <CampCombo />
       <CampInversion />
+      <Diagnostico variant="ads" />
       <PwProceso label={adProceso.label} data={adProceso} />
       <Cotizador />
       <Faq title={adFaq.title} subtitle={adFaq.subtitle} faqs={adFaq.faqs} />
