@@ -1,0 +1,11 @@
+# URLs viejas que Google todavía tiene indexadas → su página actual (301 permanente)
+/crm-gohighlevel            /crm-gohighlevel-tijuana/            301
+/paginas-web                /paginas-web-tijuana/                301
+/publicidad-google-meta     /publicidad-google-meta-tijuana/     301
+/antonio-cv                 /antonio-herrera-cv/                 301
+
+# Artículos que ya no existen → el servicio más relacionado
+/blog/amigo-pro-el-directorio-sin-intermediarios    /paginas-web-tijuana/      301
+/blog/amigo_pro_el_directorio_sin_intermediarios    /paginas-web-tijuana/      301
+/blog/amigo-pro-plataforma-web-tijuana              /paginas-web-tijuana/      301
+/blog/ikari-crm-el-ancla-para-tu-negocio            /crm-gohighlevel-tijuana/  301
