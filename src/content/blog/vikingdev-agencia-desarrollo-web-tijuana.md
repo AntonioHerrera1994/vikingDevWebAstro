@@ -44,7 +44,7 @@ VikingDev no trabaja solo. Colaboramos con **[Snitch Agency](https://snitchagenc
 También desarrollamos productos propios:
 
 - **[CodiceAgents](https://codiceagents.com/):** un sistema de gestión operativa para negocios que necesitan ordenar agenda, finanzas, pipeline comercial y reportes en una sola plataforma.
-- **[Amig@ Pro](https://amigo-pro.com/):** un directorio que conecta a profesionales independientes con clientes, sin intermediarios ni comisiones. Te contamos cómo lo construimos en [este caso de estudio](/blog/amigo-pro-plataforma-web-tijuana).
+- **[Amig@ Pro](https://amigo-pro.com/):** un directorio que conecta a profesionales independientes con clientes, sin intermediarios ni comisiones.
 
 Todos parten de la misma filosofía: menos fricción y más resultados medibles.
 

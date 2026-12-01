@@ -23,7 +23,7 @@ const links = {
     { label: en ? 'Portfolio' : 'Portafolio',                  href: homeAnchor('#proyectos', lang)   },
     { label: en ? 'Testimonials' : 'Testimonios',              href: homeAnchor('#testimonios', lang) },
     { label: en ? 'FAQ' : 'Preguntas Frecuentes',              href: homeAnchor('#faq', lang)         },
-    { label: 'Blog',                                         href: en ? r('blog', 'en') : '/blog' },
+    { label: 'Blog',                                         href: r('blog', lang) },
     { label: en ? 'Quote Calculator' : 'Cotizador',            href: homeAnchor('#cotizador', lang)   },
     { label: 'ASLO Auctions',             href: 'https://www.asloauctions.com/',   external: true },
     { label: 'CodiceAgents',          href: 'https://codiceagents.com/', external: true },
@@ -287,11 +287,11 @@ const t = en
         © {currentYear} {t.copy}
       </p>
       <nav class="footer__legal" aria-label="Legal">
-        <a href={en ? r('privacy', 'en') : '/aviso-de-privacidad'} class="footer__legal-link">
+        <a href={r('privacy', lang)} class="footer__legal-link">
           {t.privacy}
         </a>
         <span class="footer__legal-sep" aria-hidden="true">·</span>
-        <a href={en ? r('terms', 'en') : '/terminos-y-condiciones'} class="footer__legal-link">
+        <a href={r('terms', lang)} class="footer__legal-link">
           {t.terms}
         </a>
       </nav>

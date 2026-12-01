@@ -101,4 +101,4 @@ Estamos en Tijuana y conocemos el mercado fronterizo, pero trabajamos con negoci
 
 ---
 
-Tu marca ya tiene estrategia pero tu web no la refleja? O tienes una buena pagina que nadie encuentra? [Hablemos por WhatsApp](https://wa.me/526632477816) y te decimos por donde empezar. Tambien puedes conocer mas de [Snitch Agency](https://snitchagency.com/) o leer como construimos [Ikari CRM](/blog/ikari-crm-el-ancla-para-tu-negocio).
+Tu marca ya tiene estrategia pero tu web no la refleja? O tienes una buena pagina que nadie encuentra? [Hablemos por WhatsApp](https://wa.me/526632477816) y te decimos por donde empezar. Tambien puedes conocer mas de [Snitch Agency](https://snitchagency.com/) o ver nuestro servicio de [CRM con GoHighLevel](/crm-gohighlevel-tijuana/).

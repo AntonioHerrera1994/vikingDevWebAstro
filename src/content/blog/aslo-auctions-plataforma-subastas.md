@@ -80,4 +80,4 @@ ASLO Auctions lleva al mercado de activos y excedentes la experiencia que ofrece
 
 Subastas, marketplaces, directorios, sistemas de reservas o portales para clientes: cuando tu modelo de negocio necesita más que una página web tradicional, en VikingDev la diseñamos y la desarrollamos contigo desde Tijuana, para clientes en México y Estados Unidos.
 
-Conoce nuestro servicio de [desarrollo de páginas web en Tijuana](/paginas-web-tijuana/), revisa el [caso de estudio de Amig@ Pro](/blog/amigo-pro-plataforma-web-tijuana) o calcula tu inversión en nuestro [cotizador](/#cotizador).
+Conoce nuestro servicio de [desarrollo de páginas web en Tijuana](/paginas-web-tijuana/), revisa el [caso de estudio de El Bazar de Ángeles](/blog/bazar-en-linea-tijuana-el-bazar-de-angeles/) o calcula tu inversión en nuestro [cotizador](/#cotizador).
