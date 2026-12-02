@@ -1,0 +1,38 @@
+---
+// Bloque "Quién está detrás" para el home (ES y EN). Enlaza a /nosotros/.
+import '../styles/autor.css';
+import { getLang, r } from '../i18n';
+import { autor, autorText } from '../data/autor';
+
+const lang = getLang(Astro.url);
+const t = autorText[lang];
+---
+
+<section class="autor-bio section" id="nosotros" aria-labelledby="autor-bio-title">
+  <div class="container">
+    <div class="autor-bio__card">
+      <img
+        class="autor-bio__photo"
+        src={autor.avatar}
+        alt={lang === 'en' ? 'Antonio Herrera, founder of VikingDev' : 'Antonio Herrera, fundador de VikingDev'}
+        width="220"
+        height="220"
+        loading="lazy"
+        decoding="async"
+      />
+      <div>
+        <span class="autor-bio__label">{t.homeLabel}</span>
+        <h2 class="autor-bio__title" id="autor-bio-title">{t.homeTitle}</h2>
+        <p class="autor-bio__name">
+          {autor.displayName}
+          <span>{t.role}</span>
+        </p>
+        <p class="autor-bio__text">{t.homeText}</p>
+        <a class="autor-bio__link" href={r('about', lang)}>
+          {t.homeCta}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

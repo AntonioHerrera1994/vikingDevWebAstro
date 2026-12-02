@@ -19,6 +19,8 @@ const pageSources = {
   '/en/gohighlevel-crm-tijuana/': ['src/pages/en/gohighlevel-crm-tijuana.astro', 'src/data/en/crm-gohighlevel.ts', 'src/components/gohighlevel'],
   '/agenda-con-ia/': ['src/pages/agenda-con-ia.astro', 'src/data/agenda-ia.ts', 'src/components/agenda-ia'],
   '/en/ai-scheduling-agent/': ['src/pages/en/ai-scheduling-agent.astro', 'src/data/en/agenda-ia.ts', 'src/components/agenda-ia'],
+  '/nosotros/': ['src/pages/nosotros.astro', 'src/components/Nosotros.astro', 'src/components/MapaAlianza.astro', 'src/data/autor.ts', 'public/assets/aliados'],
+  '/en/about-us/': ['src/pages/en/about-us.astro', 'src/components/Nosotros.astro', 'src/components/MapaAlianza.astro', 'src/data/autor.ts', 'public/assets/aliados'],
   '/blog/': ['src/pages/blog', 'src/content/blog'],
   '/en/blog/': ['src/pages/en/blog', 'src/content/blog-en'],
   '/aviso-de-privacidad/': ['src/pages/aviso-de-privacidad.astro'],

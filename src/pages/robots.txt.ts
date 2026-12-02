@@ -1,8 +1,6 @@
 import type { APIRoute } from 'astro';
 
-// Todo el sitio es rastreable, incluidos los bots de IA (OAI-SearchBot, ChatGPT-User,
-// ClaudeBot, PerplexityBot, Google-Extended): sin acceso no pueden citar el sitio.
-// No se bloquea /antonio-herrera-cv/: tiene noindex y Google necesita rastrearla para verlo.
+
 const robotsTxt = `
 User-agent: *
 Allow: /

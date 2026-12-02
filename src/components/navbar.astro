@@ -148,9 +148,10 @@ const langLinks = [
       </li>
 
       <li><a href={`${home}#proyectos`} class="nav__link">{t.projects}</a></li>
-      <li><a href={quoterHref} class="nav__link">{t.quoter}</a></li>
+      <li class="nav__item--quoter"><a href={quoterHref} class="nav__link">{t.quoter}</a></li>
       <li><a href={`${home}#paquetes`} class="nav__link">{t.packages}</a></li>
       <li><a href={r('blog', lang)} class="nav__link">Blog</a></li>
+      <li class="nav__item--about"><a href={r('about', lang)} class="nav__link" aria-current={path === r('about', lang) ? 'page' : undefined}>{en ? 'About us' : 'Nosotros'}</a></li>
 
       <!-- Productos (dropdown) — alineado a la derecha para no salirse de la pantalla -->
       <li class="nav__dd nav__dd--right" data-nav-dd>
@@ -275,6 +276,7 @@ const langLinks = [
       <li><a href={quoterHref} class="nav__mobile-link">{t.quoter}</a></li>
       <li><a href={`${home}#paquetes`} class="nav__mobile-link">{t.packages}</a></li>
       <li><a href={r('blog', lang)} class="nav__mobile-link">Blog</a></li>
+      <li><a href={r('about', lang)} class="nav__mobile-link">{en ? 'About us' : 'Nosotros'}</a></li>
 
       <!-- Productos (acordeón) -->
       <li class="nav__mobile-acc" data-nav-acc>

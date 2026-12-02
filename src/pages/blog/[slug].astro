@@ -3,6 +3,8 @@ import '../../styles/blog.css';
 import '../../styles/global.css'
 
 import { getCollection, render } from 'astro:content';
+import AutorFirma from '../../components/AutorFirma.astro';
+import { autor, autorText, personSchema } from '../../data/autor';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -22,10 +24,12 @@ const jsonLd = {
   description: post.data.excerpt,
   image: post.data.coverImage,
   datePublished: post.data.date.toISOString(),
-  author: {
+  author: personSchema('es', '/nosotros/'),
+  publisher: {
     '@type': 'Organization',
     name: 'VikingDev',
     url: 'https://vikingdevtj.com/',
+    logo: { '@type': 'ImageObject', url: 'https://vikingdevtj.com/favicon.svg' },
   },
 };
 ---
@@ -44,6 +48,10 @@ const jsonLd = {
     <div class="container container--narrow">
       <span class="blog-post__category">{post.data.category}</span>
       <h1 class="blog-post__title">{post.data.title}</h1>
+      <p class="blog-post__byline">
+        <img src={autor.avatar} alt="" width="36" height="36" />
+        <span>{autorText['es'].authorLabel} <a href="/nosotros/" rel="author">{autor.displayName}</a></span>
+      </p>
       <p class="blog-post__meta">{post.data.date.toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })} &middot; {post.data.readTime}</p>
 
       <div class="blog-post__cover">
@@ -53,6 +61,8 @@ const jsonLd = {
       <div class="blog-post__content">
         <Content />
       </div>
+
+      <AutorFirma />
     </div>
   </article>
 </BaseLayout>

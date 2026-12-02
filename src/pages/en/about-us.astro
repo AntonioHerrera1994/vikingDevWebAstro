@@ -1,0 +1,39 @@
+---
+import '../../styles/global.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nosotros from '../../components/Nosotros.astro';
+import { SITE, type Lang } from '../../i18n';
+import { autor, autorText, personSchema } from '../../data/autor';
+
+const lang: Lang = 'en';
+const a = autorText[lang].about;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: a.title,
+  description: a.description,
+  url: `${SITE}/en/about-us/`,
+  inLanguage: 'en',
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'VikingDev',
+    url: `${SITE}/`,
+    foundingDate: '2020',
+    foundingLocation: { '@type': 'Place', name: 'Tijuana, Baja California, México' },
+    areaServed: ['Tijuana', 'Baja California', 'México', 'Estados Unidos'],
+    knowsAbout: ['Desarrollo web', 'GoHighLevel', 'CRM', 'Google Ads', 'Meta Ads', 'SEO'],
+    founder: personSchema(lang, '/en/about-us/'),
+  },
+};
+---
+
+<BaseLayout
+  title={a.title}
+  description={a.description}
+  image={`${SITE}${autor.photoJpg}`}
+  canonicalPath="/en/about-us/"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Nosotros />
+</BaseLayout>

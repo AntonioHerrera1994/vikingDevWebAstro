@@ -21,6 +21,7 @@ export const routes = {
   blog: { es: '/blog/', en: '/en/blog/' },
   privacy: { es: '/aviso-de-privacidad/', en: '/en/privacy-notice/' },
   terms: { es: '/terminos-y-condiciones/', en: '/en/terms-and-conditions/' },
+  about: { es: '/nosotros/', en: '/en/about-us/' },
 } as const;
 
 // Artículos del blog: slug en español → slug en inglés.

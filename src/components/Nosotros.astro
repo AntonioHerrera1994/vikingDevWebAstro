@@ -1,0 +1,96 @@
+---
+// Contenido de la página Nosotros / About us. Los textos viven en src/data/autor.ts.
+import '../styles/autor.css';
+import { getLang, homeAnchor } from '../i18n';
+import { autor, autorText } from '../data/autor';
+import { bookingHref, diagnostico } from '../data/diagnostico';
+import MapaAlianza from './MapaAlianza.astro';
+
+const lang = getLang(Astro.url);
+const t = autorText[lang];
+const a = t.about;
+const ctaHref = bookingHref(diagnostico[lang].general.message);
+---
+
+<main class="nosotros section">
+  <div class="container">
+    <div class="nosotros__hero">
+    <header class="nosotros__head">
+      <span class="nosotros__label">{a.label}</span>
+      <h1 class="nosotros__h1">{a.h1}</h1>
+      <p class="nosotros__intro">{a.intro}</p>
+      <ul class="nosotros__stats">
+        {a.stats.map((s) => (
+          <li><strong>{s.value}</strong><span>{s.label}</span></li>
+        ))}
+      </ul>
+    </header>
+    <MapaAlianza />
+    </div>
+
+    <div class="nosotros__grid">
+      <section class="nosotros__box" aria-labelledby="nos-story">
+        <h2 class="nosotros__h2" id="nos-story">{a.storyTitle}</h2>
+        {a.story.map((p) => <p class="nosotros__p">{p}</p>)}
+      </section>
+
+      <section class="nosotros__box" aria-labelledby="nos-local">
+        <h2 class="nosotros__h2" id="nos-local">{a.localTitle}</h2>
+        <ul class="nosotros__list">{a.local.map((e) => <li>{e}</li>)}</ul>
+      </section>
+
+      <section class="nosotros__box nosotros__box--wide" aria-labelledby="nos-exp">
+        <h2 class="nosotros__h2" id="nos-exp">{a.expertiseTitle}</h2>
+        <div class="nosotros__cols">
+          {a.expertise.map((e) => (
+            <div>
+              <h3 class="nosotros__h3">{e.name}</h3>
+              <p class="nosotros__p">{e.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="nosotros__box nosotros__box--wide" aria-labelledby="nos-allies">
+        <h2 class="nosotros__h2" id="nos-allies">{a.alliesTitle}</h2>
+        <p class="nosotros__p">{a.alliesIntro}</p>
+        <ul class="nosotros__allies">
+          {a.allies.map((p) => (
+            <li>
+              <a class="nosotros__logo" href={p.url} target="_blank" rel="noopener" aria-label={p.name}>
+                <img src={p.logo} alt={lang === 'en' ? `${p.name} logo` : `Logo de ${p.name}`} width="520" height={p.name.startsWith('Snitch') ? 91 : 185} loading="lazy" decoding="async" />
+              </a>
+              <h3 class="nosotros__h3">{p.name}</h3>
+              <span class="nosotros__place">{p.place}</span>
+              <p class="nosotros__p">{p.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="nosotros__box nosotros__box--wide nosotros__founder" aria-labelledby="nos-founder">
+        <img
+          class="autor-bio__photo"
+          src={autor.avatar}
+          alt={lang === 'en' ? 'Antonio Herrera, founder of VikingDev' : 'Antonio Herrera, fundador de VikingDev'}
+          width="160"
+          height="160"
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <h2 class="nosotros__h2" id="nos-founder">{a.founderTitle}</h2>
+          <p class="autor-bio__name">{autor.displayName}<span>{t.role}</span></p>
+          <p class="nosotros__p">{a.founderText}</p>
+          <a class="autor-bio__link" href={homeAnchor('#proyectos', lang)}>{a.projectsMore} &rarr;</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="nosotros__cta" aria-labelledby="nos-cta">
+      <h2 id="nos-cta">{a.ctaTitle}</h2>
+      <p>{a.ctaText}</p>
+      <a href={ctaHref} class="btn btn--primary" target="_blank" rel="noopener noreferrer">{a.ctaBtn}</a>
+    </section>
+  </div>
+</main>

@@ -1,0 +1,109 @@
+/* ═══════════════════════════════════════════════════════════
+   Mapa animado de América (src/components/MapaAlianza.astro)
+   Fondo transparente: se adapta al fondo de la sección.
+   ═══════════════════════════════════════════════════════════ */
+.mapa {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 560px;
+}
+
+.mapa__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mapa__land,
+.mapa__ca {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.mapa__land {
+  stroke: var(--color-secondary);
+  stroke-width: 4;
+  opacity: 0.7;
+}
+
+.mapa__ca {
+  stroke: var(--color-on-tertiary-container);
+  stroke-width: 4.4;
+  animation: mapa-breathe 4s ease-in-out infinite;
+}
+
+.mapa__arc {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 5;
+  stroke-linecap: round;
+  animation: mapa-dash 1.4s linear infinite;
+}
+
+.mapa__traveler {
+  fill: var(--color-on-tertiary-container);
+}
+
+.mapa__dot {
+  fill: #fff;
+  stroke: var(--color-on-tertiary-container);
+  stroke-width: 3;
+}
+
+.mapa__ring {
+  fill: none;
+  stroke: var(--color-on-tertiary-container);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapa-ping 2.4s ease-out infinite;
+}
+
+.mapa__ring--late {
+  animation-delay: 1.2s;
+}
+
+.mapa__pin--ca .mapa__ring {
+  animation-delay: 0.6s;
+}
+
+.mapa__label {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  fill: var(--color-primary);
+  paint-order: stroke;
+  stroke: var(--color-background);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+@keyframes mapa-ping {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(4.5); opacity: 0; }
+}
+
+@keyframes mapa-dash {
+  to { stroke-dashoffset: -18; }
+}
+
+@keyframes mapa-breathe {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mapa__ca,
+  .mapa__arc,
+  .mapa__ring {
+    animation: none;
+  }
+  .mapa__ring {
+    opacity: 0;
+  }
+  .mapa__traveler {
+    display: none;
+  }
+}

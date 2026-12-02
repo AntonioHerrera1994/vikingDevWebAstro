@@ -1,0 +1,28 @@
+---
+// Caja de autor al final de cada artículo del blog (ES y EN).
+import '../styles/autor.css';
+import { getLang, r } from '../i18n';
+import { autor, autorText } from '../data/autor';
+
+const lang = getLang(Astro.url);
+const t = autorText[lang];
+---
+
+<aside class="autor-firma" aria-label={t.authorLabel}>
+  <img
+    class="autor-firma__photo"
+    src={autor.avatar}
+    alt={autor.displayName}
+    width="88"
+    height="88"
+    loading="lazy"
+    decoding="async"
+  />
+  <div>
+    <p class="autor-firma__label">{t.authorLabel}</p>
+    <p class="autor-firma__name">{autor.displayName}</p>
+    <p class="autor-firma__role">{t.role}</p>
+    <p class="autor-firma__text">{t.short}</p>
+    <a class="autor-firma__link" href={r('about', lang)} rel="author">{t.authorMore} &rarr;</a>
+  </div>
+</aside>
