@@ -1,17 +1,20 @@
-// src/pages/api/proyectos.json.ts
 import type { APIRoute } from 'astro';
+import { getSecret } from 'astro:env/server';
 import { projects } from '../../data/projects';
 
-const SITE = 'https://vikingdevtj.com';
+export const prerender = false; // ahora corre en cada petición, no al compilar
 
-export const GET: APIRoute = () => {
-  // Las imágenes locales (/assets/...) se devuelven como URL absoluta
-  // para que otros sitios (p. ej. Define Creative Studio) puedan usarlas.
-  const data = projects.map((p) => ({
-    ...p,
-    image: new URL(p.image, SITE).href,
-  }));
+// Una llave por cliente, separadas por coma: "define:abc123,snitch:xyz789"
+const keys = (getSecret('PROJECTS_API_KEYS') ?? '')
+  .split(',').map((k) => k.split(':')[1]).filter(Boolean);
+
+export const GET: APIRoute = ({ request }) => {
+  const key = request.headers.get('x-api-key');
+  if (!key || !keys.includes(key)) {
+    return new Response(JSON.stringify({ error: 'No autorizado' }), { status: 401 });
+  }
+  const data = projects.map((p) => ({ ...p, image: new URL(p.image, 'https://vikingdevtj.com').href }));
   return new Response(JSON.stringify(data), {
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, no-store' },
   });
 };

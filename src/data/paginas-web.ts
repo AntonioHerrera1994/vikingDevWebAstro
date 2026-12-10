@@ -207,8 +207,8 @@ export const pwSeo = {
       text: 'Actualizaciones, respaldos, monitoreo de seguridad, DNS y hosting, sin que te preocupes.',
     },
   ],
-  price: '$2,000',
-  priceValue: 2000,
+  price: '$3,000',
+  priceValue: 3000,
   period: 'MXN + IVA al mes',
   features: [
     'Auditoría y optimización SEO técnica',
